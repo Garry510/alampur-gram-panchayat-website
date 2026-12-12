@@ -18,12 +18,10 @@ if (navToggle && primaryNav) {
     setMenuOpen(isOpen);
   });
 
-  // Close mobile menu when a nav link is selected
   primaryNav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => setMenuOpen(false));
   });
 
-  // Close mobile menu on Escape key
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
       setMenuOpen(false);
@@ -31,6 +29,105 @@ if (navToggle && primaryNav) {
     }
   });
 }
+
+// Front-page photo sliding window
+const sliderTrack = document.querySelector("#photo-slider-track");
+const prevBtn = document.querySelector("#slider-prev");
+const nextBtn = document.querySelector("#slider-next");
+const dotsContainer = document.querySelector("#slider-dots");
+const counterEl = document.querySelector("#slider-counter");
+const sliderCard = document.querySelector(".slider-card");
+
+if (sliderTrack && dotsContainer) {
+  const slides = Array.from(sliderTrack.querySelectorAll(".slide"));
+  let currentIndex = 0;
+  let autoSlideTimer = null;
+
+  // Build indicator dots
+  slides.forEach((_, idx) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "slider-dot";
+    dot.setAttribute("aria-label", `Show photo ${idx + 1}`);
+    dot.addEventListener("click", () => {
+      goToSlide(idx);
+      restartAutoSlide();
+    });
+    dotsContainer.appendChild(dot);
+  });
+
+  const dots = Array.from(dotsContainer.querySelectorAll(".slider-dot"));
+
+  function goToSlide(index) {
+    currentIndex = (index + slides.length) % slides.length;
+    sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+    dots.forEach((dot, i) => dot.classList.toggle("is-active", i === currentIndex));
+    if (counterEl) {
+      counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
+    }
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+    autoSlideTimer = setInterval(() => goToSlide(currentIndex + 1), 4500);
+  }
+
+  function stopAutoSlide() {
+    if (autoSlideTimer) {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = null;
+    }
+  }
+
+  function restartAutoSlide() {
+    startAutoSlide();
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      goToSlide(currentIndex - 1);
+      restartAutoSlide();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      goToSlide(currentIndex + 1);
+      restartAutoSlide();
+    });
+  }
+
+  if (sliderCard) {
+    sliderCard.addEventListener("mouseenter", stopAutoSlide);
+    sliderCard.addEventListener("mouseleave", startAutoSlide);
+  }
+
+  // Graceful fallback if external government image fails to load
+  slides.forEach((slide) => {
+    const img = slide.querySelector("img");
+    if (img) {
+      img.addEventListener("error", () => {
+        slide.classList.add("is-fallback");
+      });
+    }
+  });
+
+  goToSlide(0);
+  startAutoSlide();
+}
+
+// Graceful initials fallback for Panchayat Body photos
+document.querySelectorAll(".profile-photo-wrap").forEach((wrap) => {
+  const img = wrap.querySelector("img");
+  const initials = wrap.getAttribute("data-initials") || "GP";
+  if (!img) {
+    wrap.textContent = initials;
+    return;
+  }
+  img.addEventListener("error", () => {
+    wrap.textContent = initials;
+  });
+});
 
 // Citizen inquiry form handler (ready to connect to Supabase/API later)
 const inquiryForm = document.querySelector("#inquiry-form");
