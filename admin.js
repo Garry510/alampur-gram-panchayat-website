@@ -131,6 +131,36 @@ function compressImageFile(file, maxWidth = 960, quality = 0.78) {
   });
 }
 
+// Center-crop and compress uploaded crop photo into a crisp 1:1 square icon
+function compressSquareIconFile(file, size = 240, quality = 0.85) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#e8f5e9";
+        ctx.fillRect(0, 0, size, size);
+
+        const scale = Math.max(size / img.width, size / img.height);
+        const drawW = img.width * scale;
+        const drawH = img.height * scale;
+        const offsetX = (size - drawW) / 2;
+        const offsetY = (size - drawH) / 2;
+        ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
 // Seed defaults in Demo Mode so admin can edit existing entries right away
 function ensureLocalDefaults() {
   if (isLiveSupabase) return;
@@ -253,7 +283,7 @@ async function loadCrops() {
         <div class="admin-item-lead">
           ${
             item.photo_url
-              ? `<img class="admin-thumb" src="${escapeHtml(item.photo_url)}" alt="" />`
+              ? `<img class="admin-crop-thumb" src="${escapeHtml(item.photo_url)}" alt="" />`
               : `<div class="admin-icon-thumb"><i class="bi ${escapeHtml(item.icon_class || "bi-flower2")}" aria-hidden="true"></i></div>`
           }
           <div>
@@ -559,6 +589,47 @@ if (suvicharForm) {
 
 // Crop Rate Form Submit (Add or Edit)
 const cropCancelBtn = document.querySelector("#crop-cancel-btn");
+const cropIconPreview = document.querySelector("#crop-icon-preview");
+const cropClearPhotoBtn = document.querySelector("#crop-clear-photo");
+const cropPhotoInput = document.querySelector("#crop-photo");
+const cropFileInput = document.querySelector("#crop-file");
+const cropIconSelect = document.querySelector("#crop-icon");
+
+function updateCropPreview() {
+  if (!cropIconPreview) return;
+  const url = cropPhotoInput ? cropPhotoInput.value.trim() : "";
+  const icon = cropIconSelect ? cropIconSelect.value : "bi-flower2";
+
+  if (url) {
+    cropIconPreview.innerHTML = `<img src="${escapeHtml(url)}" alt="Crop icon preview" />`;
+    if (cropClearPhotoBtn) cropClearPhotoBtn.hidden = false;
+  } else {
+    cropIconPreview.innerHTML = `<i class="bi ${escapeHtml(icon)}" aria-hidden="true"></i>`;
+    if (cropClearPhotoBtn) cropClearPhotoBtn.hidden = true;
+  }
+}
+
+if (cropPhotoInput) cropPhotoInput.addEventListener("input", updateCropPreview);
+if (cropIconSelect) cropIconSelect.addEventListener("change", updateCropPreview);
+
+if (cropFileInput) {
+  cropFileInput.addEventListener("change", async () => {
+    if (cropFileInput.files && cropFileInput.files[0]) {
+      const squareDataUrl = await compressSquareIconFile(cropFileInput.files[0], 240, 0.85);
+      if (cropPhotoInput) cropPhotoInput.value = squareDataUrl;
+      updateCropPreview();
+    }
+  });
+}
+
+if (cropClearPhotoBtn) {
+  cropClearPhotoBtn.addEventListener("click", () => {
+    if (cropPhotoInput) cropPhotoInput.value = "";
+    if (cropFileInput) cropFileInput.value = "";
+    updateCropPreview();
+  });
+}
+
 function resetCropForm() {
   cropForm.reset();
   document.querySelector("#crop-edit-id").value = "";
@@ -566,6 +637,7 @@ function resetCropForm() {
   document.querySelector("#crop-unit").value = "/ Quintal";
   document.querySelector("#crop-submit-btn").textContent = "Save Crop Rate";
   if (cropCancelBtn) cropCancelBtn.hidden = true;
+  updateCropPreview();
 }
 
 if (cropCancelBtn) cropCancelBtn.addEventListener("click", resetCropForm);
@@ -574,10 +646,9 @@ if (cropForm) {
   cropForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const editId = document.querySelector("#crop-edit-id").value;
-    let photoUrl = document.querySelector("#crop-photo").value.trim();
-    const fileInput = document.querySelector("#crop-file");
-    if (fileInput && fileInput.files && fileInput.files[0]) {
-      photoUrl = await compressImageFile(fileInput.files[0], 320, 0.8);
+    let photoUrl = cropPhotoInput ? cropPhotoInput.value.trim() : "";
+    if (!photoUrl && cropFileInput && cropFileInput.files && cropFileInput.files[0]) {
+      photoUrl = await compressSquareIconFile(cropFileInput.files[0], 240, 0.85);
     }
 
     const payload = {
@@ -733,6 +804,7 @@ document.addEventListener("click", async (event) => {
       document.querySelector("#crop-note").value = found.note || "";
       document.querySelector("#crop-submit-btn").textContent = "Update Crop Rate";
       if (cropCancelBtn) cropCancelBtn.hidden = false;
+      updateCropPreview();
       cropForm.scrollIntoView({ behavior: "smooth", block: "center" });
     }
     return;

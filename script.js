@@ -716,9 +716,10 @@ function renderDynamicCrops(items) {
   if (!grid || !items || !items.length) return;
   grid.innerHTML = items
     .map((c) => {
+      const fallbackIcon = escapeText(c.icon_class || "bi-flower2");
       const iconHtml = c.photo_url
-        ? `<img class="crop-photo-icon" src="${escapeText(c.photo_url)}" alt="${escapeText(c.crop_name)}" loading="lazy" />`
-        : `<div class="service-icon" aria-hidden="true"><i class="bi ${escapeText(c.icon_class || "bi-flower2")}"></i></div>`;
+        ? `<div class="crop-icon-wrap" data-fallback-icon="${fallbackIcon}"><img src="${escapeText(c.photo_url)}" alt="${escapeText(c.crop_name)}" loading="lazy" /></div>`
+        : `<div class="service-icon" aria-hidden="true"><i class="bi ${fallbackIcon}"></i></div>`;
       return `
         <article class="crop-card">
           <div class="crop-top">
@@ -731,6 +732,16 @@ function renderDynamicCrops(items) {
         </article>`;
     })
     .join("");
+
+  grid.querySelectorAll(".crop-icon-wrap img").forEach((img) => {
+    img.addEventListener("error", () => {
+      const wrap = img.closest(".crop-icon-wrap");
+      const iconCls = (wrap && wrap.getAttribute("data-fallback-icon")) || "bi-flower2";
+      if (wrap) {
+        wrap.innerHTML = `<i class="bi ${escapeText(iconCls)}" aria-hidden="true"></i>`;
+      }
+    });
+  });
 }
 
 async function loadDynamicPortalData() {
