@@ -343,11 +343,6 @@
             <p class="meta" data-i18n="s1Meta">Administrative Officer • Alampur GP</p>
           </article>
         </div>
-
-        <div class="officer-note">
-          <i class="bi bi-person-badge" aria-hidden="true"></i>
-          <span><strong data-i18n="prashasakLabel">Office of Prashasak:</strong> <span data-i18n="prashasakName">Pradip Vishnu Rathod</span></span>
-        </div>
       </div>
     </section>
 
@@ -582,17 +577,23 @@
             <div class="news-list" id="farmer-news-list" aria-live="polite">
               <p class="news-status" data-i18n="newsLoading">Loading latest agriculture news...</p>
             </div>
+            <button type="button" class="show-more-btn" id="toggle-more-news-btn" aria-expanded="false" hidden>
+              <span>अजून बातम्या पहा (More)</span> <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
           </div>
 
           <div class="card">
             <h3><i class="bi bi-lightbulb-fill" aria-hidden="true"></i> <span>शेतकरी सल्ला व कृषी टिप्स</span></h3>
-            <ul class="clean-list">
+            <ul class="clean-list" id="farmer-tips-list">
               <li><strong>ई-पीक पाहणी व पीक विमा:</strong> पीक विमा व हमीभाव खरेदीसाठी ई-पीक पाहणी अ‍ॅपवर पिकांची नोंद वेळेवर करा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=e+pik+pahani+maharashtra+marathi+guide" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube मार्गदर्शन</a></li>
               <li><strong>माती परीक्षण:</strong> तूर, उडीद आणि कापूस पेरणीपूर्वी माती परीक्षण करून खतांचे संतुलित प्रमाण वापरा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=mati+parikshan+sample+kase+ghyave+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a></li>
               <li><strong>एकात्मिक कीड व्यवस्थापन:</strong> कापसावरील बोंडअळी आणि तुरीवरील शेंगा पोखरणाऱ्या अळीसाठी कामगंध व पिवळे चिकट सापळे लावा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=kapus+tur+kamgandh+saple+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a></li>
-              <li><strong>PM-KISAN व DBT तपासणी:</strong> हप्ते वेळेवर मिळण्यासाठी e-KYC आणि बँक खात्याशी आधार संलग्न (DBT) तपासा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=pm+kisan+ekyc+dbt+check+marathi" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube मार्गदर्शन</a></li>
-              <li><strong>जलसंधारण व ठिबक सिंचन:</strong> पावसातील खंड काळात पिकांचे संरक्षण करण्यासाठी ठिबक सिंचन व बांधबंदिस्तीचा अवलंब करा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=thibak+sinchan+pani+adva+pani+jirva+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a></li>
+              <li class="extra-tip" hidden><strong>PM-KISAN व DBT तपासणी:</strong> हप्ते वेळेवर मिळण्यासाठी e-KYC आणि बँक खात्याशी आधार संलग्न (DBT) तपासा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=pm+kisan+ekyc+dbt+check+marathi" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube मार्गदर्शन</a></li>
+              <li class="extra-tip" hidden><strong>जलसंधारण व ठिबक सिंचन:</strong> पावसातील खंड काळात पिकांचे संरक्षण करण्यासाठी ठिबक सिंचन व बांधबंदिस्तीचा अवलंब करा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=thibak+sinchan+pani+adva+pani+jirva+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a></li>
             </ul>
+            <button type="button" class="show-more-btn" id="toggle-more-tips-btn" aria-expanded="false">
+              <span>अजून टिप्स पहा (More)</span> <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </div>

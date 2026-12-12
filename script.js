@@ -54,8 +54,6 @@ const TRANSLATIONS = {
     s1Name: "Pradip Madhukar Jadhao",
     s1Role: "Gram Sevak / Secretary",
     s1Meta: "Administrative Officer • Alampur GP",
-    prashasakLabel: "Office of Prashasak:",
-    prashasakName: "Pradip Vishnu Rathod",
     profileHeading: "Village Profile & Facilities",
     profileSub: "Administrative details and community infrastructure recorded for Alampur.",
     govHeading: "Administrative Hierarchy",
@@ -206,8 +204,6 @@ const TRANSLATIONS = {
     s1Name: "प्रदीप मधुकर जाधव",
     s1Role: "ग्रामसेवक / सचिव",
     s1Meta: "प्रशासकीय अधिकारी • अलमपुर ग्रामपंचायत",
-    prashasakLabel: "प्रशासक कार्यालय:",
-    prashasakName: "प्रदीप विष्णू राठोड",
     profileHeading: "गावाची माहिती व सुविधा",
     profileSub: "अलमपुर ग्रामपंचायतीची प्रशासकीय रचना आणि उपलब्ध सुविधा.",
     govHeading: "प्रशासकीय रचना",
@@ -826,10 +822,14 @@ if (suvicharCard) {
 // Live Farmer & Agriculture News via Google News RSS -> rss2json (Marathi only)
 const farmerNewsList = document.querySelector("#farmer-news-list");
 const refreshNewsBtn = document.querySelector("#refresh-news-btn");
+const toggleMoreNewsBtn = document.querySelector("#toggle-more-news-btn");
+let newsExpanded = false;
 
 async function loadFarmerNews() {
   if (!farmerNewsList) return;
 
+  newsExpanded = false;
+  if (toggleMoreNewsBtn) toggleMoreNewsBtn.hidden = true;
   farmerNewsList.innerHTML = `<p class="news-status">ताज्या मराठी कृषी बातम्या लोड होत आहेत...</p>`;
 
   const rssUrl =
@@ -844,12 +844,12 @@ async function loadFarmerNews() {
     const items = (Array.isArray(data.items) ? data.items : [])
       .slice()
       .sort((a, b) => new Date(b.pubDate || 0) - new Date(a.pubDate || 0))
-      .slice(0, 5);
+      .slice(0, 8);
 
     if (!items.length) throw new Error("No items");
 
     farmerNewsList.innerHTML = items
-      .map((item) => {
+      .map((item, idx) => {
         const dateStr = item.pubDate
           ? new Date(item.pubDate.replace(" ", "T")).toLocaleDateString("mr-IN", {
               day: "numeric",
@@ -857,8 +857,9 @@ async function loadFarmerNews() {
               year: "numeric"
             })
           : "";
+        const extraAttr = idx >= 3 ? ' class="news-item is-extra-news" hidden' : ' class="news-item"';
         return `
-          <article class="news-item">
+          <article${extraAttr}>
             <a href="${escapeText(item.link)}" target="_blank" rel="noopener noreferrer">
               ${escapeText(item.title)}
             </a>
@@ -866,6 +867,13 @@ async function loadFarmerNews() {
           </article>`;
       })
       .join("");
+
+    if (toggleMoreNewsBtn && items.length > 3) {
+      toggleMoreNewsBtn.hidden = false;
+      toggleMoreNewsBtn.setAttribute("aria-expanded", "false");
+      toggleMoreNewsBtn.innerHTML =
+        '<span>अजून बातम्या पहा (More)</span> <i class="bi bi-chevron-down" aria-hidden="true"></i>';
+    }
   } catch {
     const fallbackUrl =
       "https://news.google.com/search?q=%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0+%E0%A4%B6%E0%A5%87%E0%A4%A4%E0%A4%95%E0%A4%B0%E0%A5%80+%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A5%80&hl=mr&gl=IN&ceid=IN:mr";
@@ -879,6 +887,35 @@ async function loadFarmerNews() {
         <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
       </a>`;
   }
+}
+
+if (toggleMoreNewsBtn) {
+  toggleMoreNewsBtn.addEventListener("click", () => {
+    newsExpanded = !newsExpanded;
+    document.querySelectorAll(".is-extra-news").forEach((el) => {
+      el.hidden = !newsExpanded;
+    });
+    toggleMoreNewsBtn.setAttribute("aria-expanded", String(newsExpanded));
+    toggleMoreNewsBtn.innerHTML = newsExpanded
+      ? '<span>कमी बातम्या पहा (Less)</span> <i class="bi bi-chevron-up" aria-hidden="true"></i>'
+      : '<span>अजून बातम्या पहा (More)</span> <i class="bi bi-chevron-down" aria-hidden="true"></i>';
+  });
+}
+
+// Show more / less toggle for Marathi Farmer Tips
+const toggleMoreTipsBtn = document.querySelector("#toggle-more-tips-btn");
+if (toggleMoreTipsBtn) {
+  toggleMoreTipsBtn.addEventListener("click", () => {
+    const isExpanded = toggleMoreTipsBtn.getAttribute("aria-expanded") === "true";
+    const nextState = !isExpanded;
+    document.querySelectorAll(".extra-tip").forEach((el) => {
+      el.hidden = !nextState;
+    });
+    toggleMoreTipsBtn.setAttribute("aria-expanded", String(nextState));
+    toggleMoreTipsBtn.innerHTML = nextState
+      ? '<span>कमी टिप्स पहा (Less)</span> <i class="bi bi-chevron-up" aria-hidden="true"></i>'
+      : '<span>अजून टिप्स पहा (More)</span> <i class="bi bi-chevron-down" aria-hidden="true"></i>';
+  });
 }
 
 if (refreshNewsBtn) {

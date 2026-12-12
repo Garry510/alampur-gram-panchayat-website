@@ -1243,6 +1243,40 @@ section[id] {
   gap: 0.6rem;
 }
 
+.news-item[hidden],
+.extra-tip[hidden] {
+  display: none;
+}
+
+.show-more-btn {
+  margin-top: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.42rem 0.9rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background-color: #f6faf6;
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.show-more-btn[hidden] {
+  display: none;
+}
+
+.show-more-btn:hover,
+.show-more-btn:focus-visible {
+  background-color: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .news-status {
   color: var(--muted);
   font-size: 0.9rem;
