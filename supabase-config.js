@@ -8,8 +8,8 @@
 //    Get a free API key at https://data.gov.in and paste it below.
 
 window.ALAMPUR_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://poewzvrwyugjngsyjhjg.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_X4Ns56QZw_4pluB_2DKHwA_Lkvl6-yY",
   WEB3FORMS_ACCESS_KEY: "",
   DATA_GOV_API_KEY: ""
 };

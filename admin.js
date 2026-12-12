@@ -321,7 +321,7 @@ async function initAdmin() {
 
   if (!isLiveSupabase) {
     modeBanner.innerHTML = `
-      <strong>Demo Mode (Local Browser Storage):</strong> You can edit Slider Photos, Suvichar, Crop Rates, Notices, and Works right here to preview on this browser.
+      <strong>Demo Mode (Local Browser Storage):</strong> You can edit Slider Photos, Suvichar, Notices, and Works right here to preview on this browser.
       To sync edits live for all villagers, add your <code>SUPABASE_URL</code> &amp; <code>SUPABASE_ANON_KEY</code> in <code>supabase-config.js</code> and run <code>supabase-setup.sql</code>.
     `;
     showDashboard();
