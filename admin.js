@@ -3,8 +3,7 @@ const LOCAL_KEYS = {
   works: "alampur_works",
   inquiries: "alampur_inquiries",
   slides: "alampur_slides",
-  suvichar: "alampur_suvichar",
-  crops: "alampur_crops"
+  suvichar: "alampur_suvichar"
 };
 
 const DEFAULT_SLIDES = [
@@ -27,42 +26,6 @@ const DEFAULT_SUVICHAR = [
   { id: "sv6", text: "“ग्रामस्वराज्य हाच समृद्ध देशाचा पाया — पारदर्शक कारभार, सर्वांचा विकास.”", sort_order: 6 }
 ];
 
-const DEFAULT_CROPS = [
-  {
-    id: "c1",
-    crop_name: "Tur / Arhar (तूर)",
-    badge_text: "Govt MSP 2026–27",
-    price: "₹8,450",
-    unit: "/ Quintal",
-    note: "Check live Nandura / Buldhana mandi price on Agmarknet below.",
-    icon_class: "bi-flower2",
-    photo_url: "",
-    sort_order: 1
-  },
-  {
-    id: "c2",
-    crop_name: "Udid / Black Gram (उडीद)",
-    badge_text: "Govt MSP 2026–27",
-    price: "₹8,200",
-    unit: "/ Quintal",
-    note: "Check live Nandura / Buldhana mandi price on Agmarknet below.",
-    icon_class: "bi-basket2-fill",
-    photo_url: "",
-    sort_order: 2
-  },
-  {
-    id: "c3",
-    crop_name: "Kapas / Cotton (कापूस)",
-    badge_text: "Govt MSP 2026–27",
-    price: "₹8,267",
-    unit: "/ Quintal",
-    note: "Medium Staple Govt MSP • Check daily mandi rates on Agmarknet.",
-    icon_class: "bi-award-fill",
-    photo_url: "",
-    sort_order: 3
-  }
-];
-
 const modeBanner = document.querySelector("#mode-banner");
 const loginSection = document.querySelector("#login-section");
 const dashboardSection = document.querySelector("#dashboard-section");
@@ -74,21 +37,18 @@ const noticeForm = document.querySelector("#notice-form");
 const workForm = document.querySelector("#work-form");
 const slideForm = document.querySelector("#slide-form");
 const suvicharForm = document.querySelector("#suvichar-form");
-const cropForm = document.querySelector("#crop-form");
 
 const noticesList = document.querySelector("#admin-notices-list");
 const worksList = document.querySelector("#admin-works-list");
 const inquiriesList = document.querySelector("#admin-inquiries-list");
 const slidesList = document.querySelector("#admin-slides-list");
 const suvicharList = document.querySelector("#admin-suvichar-list");
-const cropsList = document.querySelector("#admin-crops-list");
 
 const supabaseClient = window.getSupabaseClient ? window.getSupabaseClient() : null;
 const isLiveSupabase = Boolean(supabaseClient);
 
 let cachedSlides = [];
 let cachedSuvichar = [];
-let cachedCrops = [];
 
 function readLocal(key) {
   try {
@@ -131,42 +91,11 @@ function compressImageFile(file, maxWidth = 960, quality = 0.78) {
   });
 }
 
-// Center-crop and compress uploaded crop photo into a crisp 1:1 square icon
-function compressSquareIconFile(file, size = 240, quality = 0.85) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#e8f5e9";
-        ctx.fillRect(0, 0, size, size);
-
-        const scale = Math.max(size / img.width, size / img.height);
-        const drawW = img.width * scale;
-        const drawH = img.height * scale;
-        const offsetX = (size - drawW) / 2;
-        const offsetY = (size - drawH) / 2;
-        ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
-        resolve(canvas.toDataURL("image/jpeg", quality));
-      };
-      img.onerror = reject;
-      img.src = reader.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
 // Seed defaults in Demo Mode so admin can edit existing entries right away
 function ensureLocalDefaults() {
   if (isLiveSupabase) return;
   if (!readLocal(LOCAL_KEYS.slides)) writeLocal(LOCAL_KEYS.slides, DEFAULT_SLIDES);
   if (!readLocal(LOCAL_KEYS.suvichar)) writeLocal(LOCAL_KEYS.suvichar, DEFAULT_SUVICHAR);
-  if (!readLocal(LOCAL_KEYS.crops)) writeLocal(LOCAL_KEYS.crops, DEFAULT_CROPS);
 }
 
 async function seedSupabaseDefaults(table, defaults) {
@@ -250,53 +179,6 @@ async function loadSuvichar() {
             <i class="bi bi-pencil" aria-hidden="true"></i> Edit
           </button>
           <button type="button" class="admin-delete-btn" data-type="suvichar" data-id="${escapeHtml(item.id)}">
-            <i class="bi bi-trash" aria-hidden="true"></i> Delete
-          </button>
-        </div>
-      </div>`
-    )
-    .join("");
-}
-
-async function loadCrops() {
-  let items = [];
-  if (isLiveSupabase) {
-    const { data, error } = await supabaseClient
-      .from("crop_rates")
-      .select("*")
-      .order("sort_order", { ascending: true });
-    if (!error && data) items = data;
-  } else {
-    items = readLocal(LOCAL_KEYS.crops) || [];
-  }
-  cachedCrops = items;
-
-  if (!items.length) {
-    cropsList.innerHTML = `<p class="admin-empty">No crop rates saved yet. Click "Reset Defaults" to load Tur, Udid, and Kapas.</p>`;
-    return;
-  }
-
-  cropsList.innerHTML = items
-    .map(
-      (item) => `
-      <div class="admin-item">
-        <div class="admin-item-lead">
-          ${
-            item.photo_url
-              ? `<img class="admin-crop-thumb" src="${escapeHtml(item.photo_url)}" alt="" />`
-              : `<div class="admin-icon-thumb"><i class="bi ${escapeHtml(item.icon_class || "bi-flower2")}" aria-hidden="true"></i></div>`
-          }
-          <div>
-            <strong>${escapeHtml(item.crop_name)} — ${escapeHtml(item.price)} ${escapeHtml(item.unit)}</strong>
-            <span class="tag">${escapeHtml(item.badge_text)}</span>
-            <p>${escapeHtml(item.note)}</p>
-          </div>
-        </div>
-        <div class="admin-item-actions">
-          <button type="button" class="admin-edit-btn" data-edit-type="crop" data-id="${escapeHtml(item.id)}">
-            <i class="bi bi-pencil" aria-hidden="true"></i> Edit
-          </button>
-          <button type="button" class="admin-delete-btn" data-type="crop" data-id="${escapeHtml(item.id)}">
             <i class="bi bi-trash" aria-hidden="true"></i> Delete
           </button>
         </div>
@@ -418,7 +300,6 @@ async function refreshAll() {
   await Promise.all([
     loadSlides(),
     loadSuvichar(),
-    loadCrops(),
     loadNotices(),
     loadWorks(),
     loadInquiries()
@@ -587,106 +468,6 @@ if (suvicharForm) {
   });
 }
 
-// Crop Rate Form Submit (Add or Edit)
-const cropCancelBtn = document.querySelector("#crop-cancel-btn");
-const cropIconPreview = document.querySelector("#crop-icon-preview");
-const cropClearPhotoBtn = document.querySelector("#crop-clear-photo");
-const cropPhotoInput = document.querySelector("#crop-photo");
-const cropFileInput = document.querySelector("#crop-file");
-const cropIconSelect = document.querySelector("#crop-icon");
-
-function updateCropPreview() {
-  if (!cropIconPreview) return;
-  const url = cropPhotoInput ? cropPhotoInput.value.trim() : "";
-  const icon = cropIconSelect ? cropIconSelect.value : "bi-flower2";
-
-  if (url) {
-    cropIconPreview.innerHTML = `<img src="${escapeHtml(url)}" alt="Crop icon preview" />`;
-    if (cropClearPhotoBtn) cropClearPhotoBtn.hidden = false;
-  } else {
-    cropIconPreview.innerHTML = `<i class="bi ${escapeHtml(icon)}" aria-hidden="true"></i>`;
-    if (cropClearPhotoBtn) cropClearPhotoBtn.hidden = true;
-  }
-}
-
-if (cropPhotoInput) cropPhotoInput.addEventListener("input", updateCropPreview);
-if (cropIconSelect) cropIconSelect.addEventListener("change", updateCropPreview);
-
-if (cropFileInput) {
-  cropFileInput.addEventListener("change", async () => {
-    if (cropFileInput.files && cropFileInput.files[0]) {
-      const squareDataUrl = await compressSquareIconFile(cropFileInput.files[0], 240, 0.85);
-      if (cropPhotoInput) cropPhotoInput.value = squareDataUrl;
-      updateCropPreview();
-    }
-  });
-}
-
-if (cropClearPhotoBtn) {
-  cropClearPhotoBtn.addEventListener("click", () => {
-    if (cropPhotoInput) cropPhotoInput.value = "";
-    if (cropFileInput) cropFileInput.value = "";
-    updateCropPreview();
-  });
-}
-
-function resetCropForm() {
-  cropForm.reset();
-  document.querySelector("#crop-edit-id").value = "";
-  document.querySelector("#crop-badge").value = "Govt MSP 2026–27";
-  document.querySelector("#crop-unit").value = "/ Quintal";
-  document.querySelector("#crop-submit-btn").textContent = "Save Crop Rate";
-  if (cropCancelBtn) cropCancelBtn.hidden = true;
-  updateCropPreview();
-}
-
-if (cropCancelBtn) cropCancelBtn.addEventListener("click", resetCropForm);
-
-if (cropForm) {
-  cropForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const editId = document.querySelector("#crop-edit-id").value;
-    let photoUrl = cropPhotoInput ? cropPhotoInput.value.trim() : "";
-    if (!photoUrl && cropFileInput && cropFileInput.files && cropFileInput.files[0]) {
-      photoUrl = await compressSquareIconFile(cropFileInput.files[0], 240, 0.85);
-    }
-
-    const payload = {
-      crop_name: document.querySelector("#crop-name").value.trim(),
-      badge_text: document.querySelector("#crop-badge").value.trim(),
-      price: document.querySelector("#crop-price").value.trim(),
-      unit: document.querySelector("#crop-unit").value.trim(),
-      icon_class: document.querySelector("#crop-icon").value,
-      photo_url: photoUrl,
-      note: document.querySelector("#crop-note").value.trim()
-    };
-
-    if (isLiveSupabase) {
-      if (editId) {
-        await supabaseClient.from("crop_rates").update(payload).eq("id", editId);
-      } else {
-        await supabaseClient
-          .from("crop_rates")
-          .insert([{ ...payload, sort_order: cachedCrops.length + 1 }]);
-      }
-    } else {
-      const items = readLocal(LOCAL_KEYS.crops) || [];
-      if (editId) {
-        writeLocal(
-          LOCAL_KEYS.crops,
-          items.map((x) => (String(x.id) === String(editId) ? { ...x, ...payload } : x))
-        );
-      } else {
-        items.push({ id: String(Date.now()), sort_order: items.length + 1, ...payload });
-        writeLocal(LOCAL_KEYS.crops, items);
-      }
-    }
-
-    resetCropForm();
-    loadCrops();
-  });
-}
-
 // Notice & Work Forms
 if (noticeForm) {
   noticeForm.addEventListener("submit", async (event) => {
@@ -756,16 +537,6 @@ if (resetSuvicharBtn) {
   });
 }
 
-const resetCropsBtn = document.querySelector("#reset-crops-btn");
-if (resetCropsBtn) {
-  resetCropsBtn.addEventListener("click", async () => {
-    if (isLiveSupabase) await seedSupabaseDefaults("crop_rates", DEFAULT_CROPS);
-    else writeLocal(LOCAL_KEYS.crops, DEFAULT_CROPS);
-    resetCropForm();
-    loadCrops();
-  });
-}
-
 // Delegated Edit / Delete / Resolve actions
 document.addEventListener("click", async (event) => {
   const editBtn = event.target.closest(".admin-edit-btn");
@@ -791,21 +562,6 @@ document.addEventListener("click", async (event) => {
       document.querySelector("#suvichar-submit-btn").textContent = "Update Suvichar";
       if (suvicharCancelBtn) suvicharCancelBtn.hidden = false;
       suvicharForm.scrollIntoView({ behavior: "smooth", block: "center" });
-    } else if (type === "crop") {
-      const found = cachedCrops.find((x) => String(x.id) === String(id));
-      if (!found) return;
-      document.querySelector("#crop-edit-id").value = found.id;
-      document.querySelector("#crop-name").value = found.crop_name || "";
-      document.querySelector("#crop-badge").value = found.badge_text || "";
-      document.querySelector("#crop-price").value = found.price || "";
-      document.querySelector("#crop-unit").value = found.unit || "/ Quintal";
-      document.querySelector("#crop-icon").value = found.icon_class || "bi-flower2";
-      document.querySelector("#crop-photo").value = found.photo_url || "";
-      document.querySelector("#crop-note").value = found.note || "";
-      document.querySelector("#crop-submit-btn").textContent = "Update Crop Rate";
-      if (cropCancelBtn) cropCancelBtn.hidden = false;
-      updateCropPreview();
-      cropForm.scrollIntoView({ behavior: "smooth", block: "center" });
     }
     return;
   }
@@ -819,16 +575,14 @@ document.addEventListener("click", async (event) => {
       work: "works",
       inquiry: "inquiries",
       slide: "slider_photos",
-      suvichar: "suvichar_items",
-      crop: "crop_rates"
+      suvichar: "suvichar_items"
     };
     const localMap = {
       notice: LOCAL_KEYS.notices,
       work: LOCAL_KEYS.works,
       inquiry: LOCAL_KEYS.inquiries,
       slide: LOCAL_KEYS.slides,
-      suvichar: LOCAL_KEYS.suvichar,
-      crop: LOCAL_KEYS.crops
+      suvichar: LOCAL_KEYS.suvichar
     };
 
     if (isLiveSupabase) {

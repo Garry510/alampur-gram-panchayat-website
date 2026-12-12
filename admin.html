@@ -26,7 +26,7 @@
         </div>
         <div>
           <h1>अलमपुर ग्रामपंचायत — Admin</h1>
-          <p class="subtitle">Manage Notices, Slider Photos, Suvichar, Crop Rates &amp; Works</p>
+          <p class="subtitle">Manage Notices, Slider Photos, Suvichar &amp; Works</p>
         </div>
       </div>
 
@@ -156,70 +156,6 @@
           </section>
         </div>
 
-        <!-- Row 3: Farmer Corner Crop Rates (with Icon / Photo) -->
-        <section class="card admin-list-card">
-          <div class="admin-card-top">
-            <h3><i class="bi bi-flower2" aria-hidden="true"></i> शेतकरी कोपरा: बाजारभाव (Crop Rates, Icon &amp; Photo)</h3>
-            <button type="button" class="admin-reset-btn" id="reset-crops-btn">Reset Defaults</button>
-          </div>
-          <form class="contact-form admin-plain-form" id="crop-form">
-            <input type="hidden" id="crop-edit-id" value="" />
-            <div class="about-grid">
-              <div class="contact-form admin-plain-form">
-                <label for="crop-name">Crop Name</label>
-                <input type="text" id="crop-name" required placeholder="e.g., Tur / Arhar (तूर)" />
-
-                <label for="crop-badge">Badge Label</label>
-                <input type="text" id="crop-badge" required value="Govt MSP 2026–27" placeholder="e.g., Today Mandi Rate / Govt MSP 2026–27" />
-
-                <label for="crop-price">Rate / Price</label>
-                <input type="text" id="crop-price" required placeholder="e.g., ₹8,450" />
-
-                <label for="crop-unit">Unit</label>
-                <input type="text" id="crop-unit" required value="/ Quintal" placeholder="e.g., / Quintal" />
-              </div>
-
-              <div class="contact-form admin-plain-form">
-                <label for="crop-icon">Fallback Icon</label>
-                <select id="crop-icon">
-                  <option value="bi-flower2">Crop / Tur (Flower Icon)</option>
-                  <option value="bi-basket2-fill">Grain / Udid (Basket Icon)</option>
-                  <option value="bi-award-fill">Cotton / Kapas (Award Icon)</option>
-                  <option value="bi-tree-fill">Agriculture (Tree Icon)</option>
-                  <option value="bi-sun-fill">Kharif / Harvest (Sun Icon)</option>
-                  <option value="bi-graph-up-arrow">Mandi Rate (Chart Icon)</option>
-                </select>
-
-                <label for="crop-photo">Custom Crop Icon Photo URL (Optional)</label>
-                <input type="text" id="crop-photo" placeholder="Leave blank to use selected icon, or upload below" />
-
-                <label for="crop-file">Or Upload Crop Photo (Auto-fits Icon)</label>
-                <input type="file" id="crop-file" accept="image/*" />
-
-                <div class="admin-crop-preview-row">
-                  <div class="crop-icon-wrap" id="crop-icon-preview">
-                    <i class="bi bi-flower2" aria-hidden="true"></i>
-                  </div>
-                  <div>
-                    <span class="admin-helper">Icon Preview (auto-cropped 1:1)</span>
-                    <div>
-                      <button type="button" class="admin-reset-btn" id="crop-clear-photo" hidden>Use Icon Instead</button>
-                    </div>
-                  </div>
-                </div>
-
-                <label for="crop-note">Market Note / Mandi Info</label>
-                <input type="text" id="crop-note" placeholder="e.g., Nandura Mandi: ₹8,100 – ₹8,500" />
-              </div>
-            </div>
-
-            <div class="admin-form-actions">
-              <button type="submit" class="btn btn-primary" id="crop-submit-btn">Save Crop Rate</button>
-              <button type="button" class="admin-cancel-btn" id="crop-cancel-btn" hidden>Cancel Edit</button>
-            </div>
-          </form>
-        </section>
-
         <!-- Lists -->
         <section class="card admin-list-card">
           <h3><i class="bi bi-images" aria-hidden="true"></i> Current Slider Photos</h3>
@@ -229,11 +165,6 @@
         <section class="card admin-list-card">
           <h3><i class="bi bi-stars" aria-hidden="true"></i> Current ग्राम सुविचार</h3>
           <div id="admin-suvichar-list" class="admin-items"></div>
-        </section>
-
-        <section class="card admin-list-card">
-          <h3><i class="bi bi-flower2" aria-hidden="true"></i> Current शेतकरी बाजारभाव Cards</h3>
-          <div id="admin-crops-list" class="admin-items"></div>
         </section>
 
         <section class="card admin-list-card">

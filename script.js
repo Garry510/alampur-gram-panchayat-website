@@ -711,79 +711,40 @@ function renderDynamicSuvichar(items) {
   `;
 }
 
-function renderDynamicCrops(items) {
-  const grid = document.querySelector("#crop-rates-grid");
-  if (!grid || !items || !items.length) return;
-  grid.innerHTML = items
-    .map((c) => {
-      const fallbackIcon = escapeText(c.icon_class || "bi-flower2");
-      const iconHtml = c.photo_url
-        ? `<div class="crop-icon-wrap" data-fallback-icon="${fallbackIcon}"><img src="${escapeText(c.photo_url)}" alt="${escapeText(c.crop_name)}" loading="lazy" /></div>`
-        : `<div class="service-icon" aria-hidden="true"><i class="bi ${fallbackIcon}"></i></div>`;
-      return `
-        <article class="crop-card">
-          <div class="crop-top">
-            ${iconHtml}
-            <span class="tag">${escapeText(c.badge_text)}</span>
-          </div>
-          <h3>${escapeText(c.crop_name)}</h3>
-          <p class="crop-price">${escapeText(c.price)} <span>${escapeText(c.unit || "/ Quintal")}</span></p>
-          <p class="crop-mandi">${escapeText(c.note || "")}</p>
-        </article>`;
-    })
-    .join("");
-
-  grid.querySelectorAll(".crop-icon-wrap img").forEach((img) => {
-    img.addEventListener("error", () => {
-      const wrap = img.closest(".crop-icon-wrap");
-      const iconCls = (wrap && wrap.getAttribute("data-fallback-icon")) || "bi-flower2";
-      if (wrap) {
-        wrap.innerHTML = `<i class="bi ${escapeText(iconCls)}" aria-hidden="true"></i>`;
-      }
-    });
-  });
-}
-
 async function loadDynamicPortalData() {
   const supabaseClient = window.getSupabaseClient ? window.getSupabaseClient() : null;
   let notices = [];
   let works = [];
   let slides = [];
   let suvichar = [];
-  let crops = [];
 
   if (supabaseClient) {
-    const [noticesRes, worksRes, slidesRes, suvicharRes, cropsRes] = await Promise.all([
+    const [noticesRes, worksRes, slidesRes, suvicharRes] = await Promise.all([
       supabaseClient.from("notices").select("*").order("notice_date", { ascending: false }).limit(5),
       supabaseClient.from("works").select("*").order("created_at", { ascending: false }).limit(10),
       supabaseClient.from("slider_photos").select("*").order("sort_order", { ascending: true }),
-      supabaseClient.from("suvichar_items").select("*").order("sort_order", { ascending: true }),
-      supabaseClient.from("crop_rates").select("*").order("sort_order", { ascending: true })
+      supabaseClient.from("suvichar_items").select("*").order("sort_order", { ascending: true })
     ]);
     if (!noticesRes.error && noticesRes.data) notices = noticesRes.data;
     if (!worksRes.error && worksRes.data) works = worksRes.data;
     if (!slidesRes.error && slidesRes.data) slides = slidesRes.data;
     if (!suvicharRes.error && suvicharRes.data) suvichar = suvicharRes.data;
-    if (!cropsRes.error && cropsRes.data) crops = cropsRes.data;
   } else {
     try {
       notices = JSON.parse(localStorage.getItem("alampur_notices") || "[]");
       works = JSON.parse(localStorage.getItem("alampur_works") || "[]");
       slides = JSON.parse(localStorage.getItem("alampur_slides") || "[]");
       suvichar = JSON.parse(localStorage.getItem("alampur_suvichar") || "[]");
-      crops = JSON.parse(localStorage.getItem("alampur_crops") || "[]");
     } catch {
       notices = [];
       works = [];
       slides = [];
       suvichar = [];
-      crops = [];
     }
   }
 
   if (slides.length > 0) renderDynamicSlides(slides);
   if (suvichar.length > 0) renderDynamicSuvichar(suvichar);
-  if (crops.length > 0) renderDynamicCrops(crops);
 
   const noticesSection = document.querySelector("#live-notices-section");
   const noticesList = document.querySelector("#public-notices-list");
@@ -1016,39 +977,72 @@ if (refreshNewsBtn) {
 
 loadFarmerNews();
 
-// Optional live Agmarknet Mandi Prices via data.gov.in (when DATA_GOV_API_KEY is set)
+// Daily Agmarknet Mandi Prices via data.gov.in (cached once per day when DATA_GOV_API_KEY is set)
 async function loadMandiPrices() {
   const cfg = window.ALAMPUR_CONFIG || {};
   if (!cfg.DATA_GOV_API_KEY) return;
 
+  const todayKey = `alampur_mandi_${new Date().toISOString().split("T")[0]}`;
+  let cached = null;
+  try {
+    cached = JSON.parse(localStorage.getItem(todayKey) || "null");
+  } catch {
+    cached = null;
+  }
+
   const targets = [
-    { id: "#mandi-tur", commodity: "Arhar (Tur/Red Gram)(Whole)" },
-    { id: "#mandi-udid", commodity: "Black Gram (Urd Beans)(Whole)" },
-    { id: "#mandi-kapas", commodity: "Cotton" }
+    { key: "tur", id: "#mandi-tur", commodity: "Arhar (Tur/Red Gram)(Whole)" },
+    { key: "udid", id: "#mandi-udid", commodity: "Black Gram (Urd Beans)(Whole)" },
+    { key: "kapas", id: "#mandi-kapas", commodity: "Cotton" }
   ];
+
+  const nextCache = cached || {};
+  let updatedCache = false;
 
   for (const target of targets) {
     const el = document.querySelector(target.id);
     if (!el) continue;
-    try {
-      const url = `https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=${encodeURIComponent(
-        cfg.DATA_GOV_API_KEY
-      )}&format=json&limit=20&filters[state]=Maharashtra&filters[commodity]=${encodeURIComponent(
-        target.commodity
-      )}`;
-      const res = await fetch(url);
-      if (!res.ok) continue;
-      const json = await res.json();
-      const records = Array.isArray(json.records) ? json.records : [];
-      if (!records.length) continue;
 
-      const buldhana = records.find(
-        (r) => String(r.district || "").toLowerCase().includes("buld")
-      );
-      const pick = buldhana || records[0];
-      el.textContent = `Mandi (${pick.market}, ${pick.district}): ₹${pick.modal_price}/qtl (${pick.arrival_date})`;
+    let pick = nextCache[target.key];
+    if (!pick) {
+      try {
+        const url = `https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=${encodeURIComponent(
+          cfg.DATA_GOV_API_KEY
+        )}&format=json&limit=40&filters[state]=Maharashtra&filters[commodity]=${encodeURIComponent(
+          target.commodity
+        )}`;
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const json = await res.json();
+        const records = Array.isArray(json.records) ? json.records : [];
+        if (!records.length) continue;
+
+        const nandura = records.find((r) =>
+          String(r.market || "").toLowerCase().includes("nandura")
+        );
+        const buldhana = records.find((r) =>
+          String(r.district || "").toLowerCase().includes("buld")
+        );
+        pick = nandura || buldhana || records[0];
+        nextCache[target.key] = pick;
+        updatedCache = true;
+      } catch {
+        continue;
+      }
+    }
+
+    if (pick) {
+      const range =
+        pick.min_price && pick.max_price ? ` (₹${pick.min_price}–₹${pick.max_price})` : "";
+      el.textContent = `Mandi (${pick.market}, ${pick.district}): ₹${pick.modal_price}/qtl${range} • ${pick.arrival_date}`;
+    }
+  }
+
+  if (updatedCache) {
+    try {
+      localStorage.setItem(todayKey, JSON.stringify(nextCache));
     } catch {
-      // Keep default MSP/Agmarknet note on network error
+      // Ignore storage quota issues
     }
   }
 }
