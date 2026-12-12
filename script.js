@@ -132,12 +132,6 @@ const TRANSLATIONS = {
     newsHeading: "Latest Marathi Agri News",
     btnRefresh: "Refresh",
     newsLoading: "Loading latest agriculture news...",
-    tipsHeading: "Farmer Tips &amp; Advisories",
-    tip1: '<strong>e-Pik Pahani &amp; PMFBY:</strong> Register seasonal crops on the e-Pik Pahani app on time for crop insurance and MSP procurement eligibility. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=e+pik+pahani+maharashtra+marathi+guide" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube Guide</a>',
-    tip2: '<strong>Soil Health Testing:</strong> Test soil before sowing Tur, Udid, and Cotton to balance NPK and micronutrient fertilizers. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=mati+parikshan+sample+kase+ghyave+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a>',
-    tip3: '<strong>Pest Monitoring (IPM):</strong> Use pheromone and yellow sticky traps early to monitor Cotton bollworm and Tur pod borer. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=kapus+tur+kamgandh+saple+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a>',
-    tip4: '<strong>PM-KISAN &amp; DBT Check:</strong> Keep e-KYC completed and Aadhaar seeded with your bank account for uninterrupted installment credits. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=pm+kisan+ekyc+dbt+check+marathi" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube Guide</a>',
-    tip5: '<strong>Water Conservation:</strong> Adopt drip/sprinkler irrigation and farm bunding (पाणी अडवा, पाणी जिरवा) to protect Kharif yields during dry spells. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=thibak+sinchan+pani+adva+pani+jirva+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a>',
     contactHeading: "Panchayat Office Location",
     contactSub:
       "Reach out to the Gram Panchayat Karyalaya for local records and citizen assistance.",
@@ -285,12 +279,6 @@ const TRANSLATIONS = {
     newsHeading: "ताज्या मराठी कृषी बातम्या",
     btnRefresh: "रिफ्रेश",
     newsLoading: "ताज्या कृषी बातम्या लोड होत आहेत...",
-    tipsHeading: "शेतकरी सल्ला व कृषी टिप्स",
-    tip1: '<strong>ई-पीक पाहणी व पीक विमा:</strong> पीक विमा व हमीभाव खरेदीसाठी ई-पीक पाहणी अ‍ॅपवर पिकांची नोंद वेळेवर करा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=e+pik+pahani+maharashtra+marathi+guide" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube मार्गदर्शन</a>',
-    tip2: '<strong>माती परीक्षण:</strong> तूर, उडीद आणि कापूस पेरणीपूर्वी माती परीक्षण करून खतांचे संतुलित प्रमाण वापरा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=mati+parikshan+sample+kase+ghyave+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a>',
-    tip3: '<strong>एकात्मिक कीड व्यवस्थापन:</strong> कापसावरील बोंडअळी आणि तुरीवरील शेंगा पोखरणाऱ्या अळीसाठी कामगंध व पिवळे चिकट सापळे लावा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=kapus+tur+kamgandh+saple+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a>',
-    tip4: '<strong>PM-KISAN व DBT तपासणी:</strong> हप्ते वेळेवर मिळण्यासाठी e-KYC आणि बँक खात्याशी आधार संलग्न (DBT) तपासा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=pm+kisan+ekyc+dbt+check+marathi" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube मार्गदर्शन</a>',
-    tip5: '<strong>जलसंधारण व ठिबक सिंचन:</strong> पावसातील खंड काळात पिकांचे संरक्षण करण्यासाठी ठिबक सिंचन व बांधबंदिस्तीचा अवलंब करा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=thibak+sinchan+pani+adva+pani+jirva+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a>',
     contactHeading: "ग्रामपंचायत कार्यालय ठिकाण",
     contactSub: "कागदपत्रे व मदतीसाठी अलमपुर ग्रामपंचायत कार्यालयाशी संपर्क साधा.",
     addrOffice:
@@ -855,7 +843,10 @@ async function loadFarmerNews() {
     const response = await fetch(apiUrl);
     if (!response.ok) throw new Error("News fetch failed");
     const data = await response.json();
-    const items = Array.isArray(data.items) ? data.items.slice(0, 5) : [];
+    const items = (Array.isArray(data.items) ? data.items : [])
+      .slice()
+      .sort((a, b) => new Date(b.pubDate || 0) - new Date(a.pubDate || 0))
+      .slice(0, 5);
 
     if (!items.length) throw new Error("No items");
 
@@ -868,45 +859,27 @@ async function loadFarmerNews() {
               year: "numeric"
             })
           : "";
-        const cleanTopic = String(item.title || "").split(" - ")[0].trim();
-        const ytNewsUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
-          `${cleanTopic} मराठी कृषी बातम्या`
-        )}`;
         return `
           <article class="news-item">
             <a href="${escapeText(item.link)}" target="_blank" rel="noopener noreferrer">
               ${escapeText(item.title)}
             </a>
-            <div class="news-meta-row">
-              <span class="news-meta">${escapeText(dateStr)}</span>
-              <a class="yt-inline-link" href="${ytNewsUrl}" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-youtube" aria-hidden="true"></i> YouTube बातम्या
-              </a>
-            </div>
+            <span class="news-meta">${escapeText(dateStr)}</span>
           </article>`;
       })
       .join("");
   } catch {
     const fallbackUrl =
       "https://news.google.com/search?q=%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0+%E0%A4%B6%E0%A5%87%E0%A4%A4%E0%A4%95%E0%A4%B0%E0%A5%80+%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A5%80&hl=mr&gl=IN&ceid=IN:mr";
-    const ytFallbackUrl =
-      "https://www.youtube.com/results?search_query=%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0+%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A5%80+%E0%A4%AC%E0%A4%BE%E0%A4%A4%E0%A4%AE%E0%A5%8D%E0%A4%AF%E0%A4%BE+%E0%A4%A4%E0%A5%82%E0%A4%B0+%E0%A4%95%E0%A4%BE%E0%A4%AA%E0%A5%82%E0%A4%B8";
     farmerNewsList.innerHTML = `
       <p class="news-status">
         थेट मराठी बातम्या लोड होऊ शकल्या नाहीत. ताज्या कृषी बातम्या थेट येथे पहा:
       </p>
-      <div class="news-fallback-actions">
-        <a class="portal-pill" href="${fallbackUrl}" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-newspaper" aria-hidden="true"></i>
-          <span>Google मराठी कृषी बातम्या</span>
-          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-        </a>
-        <a class="portal-pill" href="${ytFallbackUrl}" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-youtube" aria-hidden="true"></i>
-          <span>YouTube मराठी कृषी बातम्या</span>
-          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-        </a>
-      </div>`;
+      <a class="portal-pill" href="${fallbackUrl}" target="_blank" rel="noopener noreferrer">
+        <i class="bi bi-newspaper" aria-hidden="true"></i>
+        <span>Google मराठी कृषी बातम्या उघडा</span>
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+      </a>`;
   }
 }
 
