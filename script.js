@@ -14,8 +14,8 @@ const TRANSLATIONS = {
     heroDesc:
       "Official citizen information portal for Alampur Gram Panchayat (PIN 443404). Explore elected representatives, village demographics, citizen services, and public development works funded under eGramSwaraj & XV Finance Commission.",
     btnBody: "Panchayat Body",
-    btnServices: "Citizen Services",
     btnWhatsapp: "Share on WhatsApp",
+    scrollHint: "Scroll for more",
     slideTagGallery: "Panchayat Gallery",
     slideTagWorkJul30: "Work Progress • 30 Jul 2026",
     slideTagWorkJul24: "Work Progress • 24 Jul 2026",
@@ -162,8 +162,8 @@ const TRANSLATIONS = {
     heroDesc:
       "अलमपुर ग्रामपंचायत (पिन ४४३४०४) चे अधिकृत माहिती पोर्टल. ग्रामपंचायत पदाधिकारी, जनगणना माहिती, नागरिक सेवा, कागदपत्रांची यादी आणि १५ वा वित्त आयोग विकासकामे येथे पहा.",
     btnBody: "ग्रामपंचायत पदाधिकारी",
-    btnServices: "नागरिक सेवा",
     btnWhatsapp: "WhatsApp वर शेअर करा",
+    scrollHint: "खाली अधिक पहा",
     slideTagGallery: "ग्रामपंचायत दालन",
     slideTagWorkJul30: "काम प्रगती • ३० जुलै २०२६",
     slideTagWorkJul24: "काम प्रगती • २४ जुलै २०२६",
