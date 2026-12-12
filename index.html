@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sundarpur Gram Panchayat | Official Village Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Tricolor Top Strip -->
+  <div class="top-strip" aria-hidden="true">
+    <span class="strip-saffron"></span>
+    <span class="strip-white"></span>
+    <span class="strip-green"></span>
+  </div>
+
+  <!-- Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span><i class="bi bi-clock" aria-hidden="true"></i> Office Hours: Mon – Sat, 10:00 AM – 5:00 PM</span>
+      <span><i class="bi bi-telephone" aria-hidden="true"></i> Helpline: +91 1800-000-0000 | <i class="bi bi-envelope" aria-hidden="true"></i> panchayat.sundarpur@example.gov.in</span>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="48" height="48" role="img" aria-label="Panchayat Emblem">
+            <circle cx="32" cy="32" r="30" fill="#f4f7f2" stroke="#1b5e20" stroke-width="2.5" />
+            <path d="M32 14 L46 26 H18 Z" fill="#e65100" />
+            <rect x="21" y="26" width="22" height="18" fill="#ffffff" stroke="#1b5e20" stroke-width="2" />
+            <rect x="29" y="33" width="6" height="11" fill="#1b5e20" />
+            <path d="M14 48 Q32 42 50 48" fill="none" stroke="#1b5e20" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h1>Sundarpur Gram Panchayat</h1>
+          <p class="subtitle">Block: Model Block | District: Sample District</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+
+      <nav class="main-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#members">Members</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#schemes">Schemes</a></li>
+          <li><a href="#notices">Notices</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">Digital Gram Swaraj</span>
+          <h2>Transparent Governance &amp; Sustainable Village Development</h2>
+          <p>
+            Welcome to the official portal of Sundarpur Gram Panchayat. Access citizen
+            certificates, public notices, development project updates, and welfare scheme
+            information in one place.
+          </p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">Citizen Services</a>
+            <a href="#notices" class="btn btn-outline">Latest Notices</a>
+          </div>
+        </div>
+
+        <aside class="notice-card" id="notices" aria-labelledby="notice-heading">
+          <div class="notice-header">
+            <h3 id="notice-heading"><i class="bi bi-megaphone-fill" aria-hidden="true"></i> Public Notice Board</h3>
+            <span class="tag">Updated</span>
+          </div>
+          <ul class="notice-list">
+            <li>
+              <span class="notice-date"><i class="bi bi-calendar-event" aria-hidden="true"></i> 15 Dec 2026</span>
+              <p><strong>Gram Sabha Meeting:</strong> Scheduled at Panchayat Bhavan at 11:00 AM. All villagers are invited.</p>
+            </li>
+            <li>
+              <span class="notice-date"><i class="bi bi-calendar-event" aria-hidden="true"></i> 20 Dec 2026</span>
+              <p><strong>Water &amp; House Tax Camp:</strong> Special collection counter open from 10:30 AM to 3:30 PM.</p>
+            </li>
+            <li>
+              <span class="notice-date"><i class="bi bi-calendar-event" aria-hidden="true"></i> 28 Dec 2026</span>
+              <p><strong>Vaccination &amp; Health Camp:</strong> Free check-up at Primary Health Sub-Centre.</p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Village At a Glance -->
+    <section class="stats-section" aria-label="Village Statistics">
+      <div class="container stats-grid">
+        <div class="stat-box">
+          <i class="bi bi-people-fill stat-icon" aria-hidden="true"></i>
+          <strong>4,850</strong>
+          <span>Total Population</span>
+        </div>
+        <div class="stat-box">
+          <i class="bi bi-houses-fill stat-icon" aria-hidden="true"></i>
+          <strong>1,120</strong>
+          <span>Households</span>
+        </div>
+        <div class="stat-box">
+          <i class="bi bi-diagram-3-fill stat-icon" aria-hidden="true"></i>
+          <strong>11</strong>
+          <span>Panchayat Wards</span>
+        </div>
+        <div class="stat-box">
+          <i class="bi bi-geo-fill stat-icon" aria-hidden="true"></i>
+          <strong>640 Ha</strong>
+          <span>Total Area</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2>About Our Gram Panchayat</h2>
+          <p>Serving citizens with accountability, cleanliness, and rural infrastructure growth.</p>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <h3>Our Vision</h3>
+            <p>
+              To build a self-reliant, clean, and digitally connected village where every
+              household has access to safe drinking water, quality primary education, healthcare,
+              and livelihood opportunities.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Key Responsibilities</h3>
+            <ul class="clean-list">
+              <li>Maintenance of village roads, street lighting, and drainage</li>
+              <li>Clean drinking water supply and sanitation management</li>
+              <li>Issuance of birth, death, marriage, and residence certificates</li>
+              <li>Implementation of state and central rural welfare schemes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Elected Representatives & Officials -->
+    <section class="section section-alt" id="members">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Panchayat Representatives &amp; Staff</h2>
+          <p>Reach out to your local leadership and administrative officials.</p>
+        </div>
+        <div class="cards-grid three-col">
+          <article class="profile-card">
+            <div class="avatar" aria-hidden="true">RS</div>
+            <h3>Smt. Radha Sharma</h3>
+            <p class="role">Sarpanch (Pradhan)</p>
+            <p class="meta">Ward 01 | Contact: +91 98000 11101</p>
+          </article>
+          <article class="profile-card">
+            <div class="avatar" aria-hidden="true">MP</div>
+            <h3>Shri Mahesh Patel</h3>
+            <p class="role">Up-Sarpanch</p>
+            <p class="meta">Ward 05 | Contact: +91 98000 11102</p>
+          </article>
+          <article class="profile-card">
+            <div class="avatar" aria-hidden="true">AK</div>
+            <h3>Shri Anil Kulkarni</h3>
+            <p class="role">Panchayat Secretary (Gram Sevak)</p>
+            <p class="meta">Office Desk | Contact: +91 98000 11103</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citizen Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Citizen Services</h2>
+          <p>Apply at the Gram Panchayat Bhavan or inquire with the Panchayat Secretary.</p>
+        </div>
+        <div class="cards-grid three-col">
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true"><i class="bi bi-file-earmark-medical"></i></div>
+            <h3>Birth &amp; Death Certificate</h3>
+            <p>Registration and issuance of official birth and death records within 7 working days.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true"><i class="bi bi-house-check"></i></div>
+            <h3>Residence &amp; Income NOC</h3>
+            <p>Verification and recommendation letters required for scholarships and government benefits.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true"><i class="bi bi-droplet-half"></i></div>
+            <h3>House &amp; Water Tax</h3>
+            <p>Annual property assessment, water tap connection requests, and tax receipt generation.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true"><i class="bi bi-person-vcard"></i></div>
+            <h3>MGNREGA Job Card</h3>
+            <p>Registration for rural employment guarantee cards and muster roll status assistance.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true"><i class="bi bi-lightbulb"></i></div>
+            <h3>Streetlight &amp; Sanitation</h3>
+            <p>Report non-working streetlights, drainage blockages, or waste collection requests.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true"><i class="bi bi-chat-square-text"></i></div>
+            <h3>Grievance Redressal</h3>
+            <p>Submit written applications or feedback directly during weekly Jan Sunwai hours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schemes & Development Works -->
+    <section class="section section-alt" id="schemes">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Welfare Schemes &amp; Development Works</h2>
+          <p>Current public works and flagship rural programs active in our village.</p>
+        </div>
+        <div class="cards-grid two-col">
+          <div class="scheme-card">
+            <div class="scheme-top">
+              <h3>Jal Jeevan Mission</h3>
+              <span class="status status-done">85% Complete</span>
+            </div>
+            <p>Household tap water connections installed across 950 homes with overhead tank testing.</p>
+          </div>
+          <div class="scheme-card">
+            <div class="scheme-top">
+              <h3>Swachh Bharat Mission (Gramin)</h3>
+              <span class="status status-active">Ongoing</span>
+            </div>
+            <p>Door-to-door segregated waste collection and greywater soak-pit construction.</p>
+          </div>
+          <div class="scheme-card">
+            <div class="scheme-top">
+              <h3>PM Awas Yojana (Gramin)</h3>
+              <span class="status status-active">Phase II</span>
+            </div>
+            <p>Financial assistance and geo-tagged verification for eligible rural housing beneficiaries.</p>
+          </div>
+          <div class="scheme-card">
+            <div class="scheme-top">
+              <h3>Solar Streetlight Project</h3>
+              <span class="status status-done">Completed</span>
+            </div>
+            <p>45 LED solar streetlights installed along main market road, school route, and ward junctions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2>Contact Panchayat Office</h2>
+          <p>Visit the Gram Panchayat Bhavan during working hours for document verification and assistance.</p>
+          <ul class="contact-list">
+            <li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span><strong>Address:</strong> Gram Panchayat Bhavan, Main Road, Sundarpur, PIN 411001</span></li>
+            <li><i class="bi bi-telephone-fill" aria-hidden="true"></i><span><strong>Phone:</strong> +91 1800-000-0000</span></li>
+            <li><i class="bi bi-envelope-fill" aria-hidden="true"></i><span><strong>Email:</strong> panchayat.sundarpur@example.gov.in</span></li>
+            <li><i class="bi bi-calendar2-week-fill" aria-hidden="true"></i><span><strong>Jan Sunwai (Public Hearing):</strong> Every Wednesday, 11:00 AM – 2:00 PM</span></li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="inquiry-form" action="#" method="post">
+          <h3>Submit a Citizen Inquiry</h3>
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+
+          <label for="ward">Ward Number</label>
+          <input type="text" id="ward" name="ward" placeholder="e.g., Ward 04" required />
+
+          <label for="message">Message / Grievance</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write your request or suggestion..." required></textarea>
+
+          <button type="submit" class="btn btn-primary"><i class="bi bi-send" aria-hidden="true"></i> Send Inquiry</button>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Sundarpur Gram Panchayat. All Rights Reserved.</p>
+      <p>Designed with HTML, CSS &amp; JavaScript for Transparent Local Governance</p>
+    </div>
+  </footer>
+</body>
+</html>
