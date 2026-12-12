@@ -1,5 +1,5 @@
 -- Run this once in your Supabase Dashboard -> SQL Editor
--- Sets up Public Notices, Development Works, and Citizen Inquiries for Alampur GP
+-- Sets up Notices, Works, Inquiries, Slider Photos, Suvichar, and Crop Rates for Alampur GP
 
 create table if not exists public.notices (
   id uuid primary key default gen_random_uuid(),
@@ -31,25 +31,64 @@ create table if not exists public.inquiries (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.slider_photos (
+  id uuid primary key default gen_random_uuid(),
+  tag text not null default 'Panchayat Gallery',
+  title text not null,
+  image_url text not null,
+  sort_order int not null default 0,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.suvichar_items (
+  id uuid primary key default gen_random_uuid(),
+  text text not null,
+  sort_order int not null default 0,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.crop_rates (
+  id uuid primary key default gen_random_uuid(),
+  crop_name text not null,
+  badge_text text not null default 'Govt MSP 2026–27',
+  price text not null,
+  unit text not null default '/ Quintal',
+  note text not null default '',
+  icon_class text not null default 'bi-flower2',
+  photo_url text default '',
+  sort_order int not null default 0,
+  created_at timestamptz not null default now()
+);
+
 alter table public.notices enable row level security;
 alter table public.works enable row level security;
 alter table public.inquiries enable row level security;
+alter table public.slider_photos enable row level security;
+alter table public.suvichar_items enable row level security;
+alter table public.crop_rates enable row level security;
 
--- Public read access for notices and works
+-- Public read access
 create policy "Public can view notices"
-  on public.notices for select
-  using (true);
+  on public.notices for select using (true);
 
 create policy "Public can view works"
-  on public.works for select
-  using (true);
+  on public.works for select using (true);
+
+create policy "Public can view slider_photos"
+  on public.slider_photos for select using (true);
+
+create policy "Public can view suvichar_items"
+  on public.suvichar_items for select using (true);
+
+create policy "Public can view crop_rates"
+  on public.crop_rates for select using (true);
 
 -- Public can submit citizen inquiries
 create policy "Public can submit inquiries"
   on public.inquiries for insert
   with check (status = 'Pending');
 
--- Authenticated Admin users (create your admin account in Supabase Auth -> Users)
+-- Authenticated Admin users
 create policy "Admin manages notices"
   on public.notices for all
   using (auth.role() = 'authenticated')
@@ -60,7 +99,22 @@ create policy "Admin manages works"
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
-create policy "Admin views and updates inquiries"
+create policy "Admin manages slider_photos"
+  on public.slider_photos for all
+  using (auth.role() = 'authenticated')
+  with check (auth.role() = 'authenticated');
+
+create policy "Admin manages suvichar_items"
+  on public.suvichar_items for all
+  using (auth.role() = 'authenticated')
+  with check (auth.role() = 'authenticated');
+
+create policy "Admin manages crop_rates"
+  on public.crop_rates for all
+  using (auth.role() = 'authenticated')
+  with check (auth.role() = 'authenticated');
+
+create policy "Admin views inquiries"
   on public.inquiries for select
   using (auth.role() = 'authenticated');
 

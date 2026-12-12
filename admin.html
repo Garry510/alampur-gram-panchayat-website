@@ -26,7 +26,7 @@
         </div>
         <div>
           <h1>अलमपुर ग्रामपंचायत — Admin</h1>
-          <p class="subtitle">Manage Notices, Works &amp; Citizen Inquiries</p>
+          <p class="subtitle">Manage Notices, Slider Photos, Suvichar, Crop Rates &amp; Works</p>
         </div>
       </div>
 
@@ -61,8 +61,8 @@
 
       <!-- Dashboard Workspace -->
       <div id="dashboard-section" hidden>
+        <!-- Row 1: Notices & Works -->
         <div class="about-grid admin-grid">
-          <!-- Add Public Notice -->
           <section class="card">
             <h3><i class="bi bi-megaphone-fill" aria-hidden="true"></i> Post Public Notice / Gram Sabha</h3>
             <form class="contact-form admin-plain-form" id="notice-form">
@@ -87,7 +87,6 @@
             </form>
           </section>
 
-          <!-- Add Development Work -->
           <section class="card">
             <h3><i class="bi bi-tools" aria-hidden="true"></i> Add Development Work</h3>
             <form class="contact-form admin-plain-form" id="work-form">
@@ -108,19 +107,133 @@
           </section>
         </div>
 
-        <!-- Existing Notices -->
+        <!-- Row 2: Slider Photos + Suvichar -->
+        <div class="about-grid admin-grid">
+          <section class="card">
+            <div class="admin-card-top">
+              <h3><i class="bi bi-images" aria-hidden="true"></i> Slider Photos &amp; Text</h3>
+              <button type="button" class="admin-reset-btn" id="reset-slides-btn">Reset Defaults</button>
+            </div>
+            <form class="contact-form admin-plain-form" id="slide-form">
+              <input type="hidden" id="slide-edit-id" value="" />
+
+              <label for="slide-tag">Tag / Date Label</label>
+              <input type="text" id="slide-tag" required placeholder="e.g., Panchayat Gallery or Work Progress • 12 Dec 2026" />
+
+              <label for="slide-title">Photo Caption / Text</label>
+              <input type="text" id="slide-title" required placeholder="e.g., Gram Panchayat Alampur — Front Elevation" />
+
+              <label for="slide-image">Image Path or URL</label>
+              <input type="text" id="slide-image" placeholder="e.g., images/gp-front.png or https://..." />
+
+              <label for="slide-file">Or Upload Photo from Device</label>
+              <input type="file" id="slide-file" accept="image/*" />
+              <span class="admin-helper">Uploading compresses the photo automatically for fast loading.</span>
+
+              <div class="admin-form-actions">
+                <button type="submit" class="btn btn-primary" id="slide-submit-btn">Save Slide</button>
+                <button type="button" class="admin-cancel-btn" id="slide-cancel-btn" hidden>Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="admin-card-top">
+              <h3><i class="bi bi-stars" aria-hidden="true"></i> ग्राम सुविचार (Marathi Slogans)</h3>
+              <button type="button" class="admin-reset-btn" id="reset-suvichar-btn">Reset Defaults</button>
+            </div>
+            <form class="contact-form admin-plain-form" id="suvichar-form">
+              <input type="hidden" id="suvichar-edit-id" value="" />
+
+              <label for="suvichar-input">Suvichar Text (Marathi)</label>
+              <textarea id="suvichar-input" rows="3" required placeholder="उदा. “स्वच्छ गाव, सुंदर गाव — निरोगी आणि समृद्ध अलमपुरचे ध्येय!”"></textarea>
+
+              <div class="admin-form-actions">
+                <button type="submit" class="btn btn-primary" id="suvichar-submit-btn">Save Suvichar</button>
+                <button type="button" class="admin-cancel-btn" id="suvichar-cancel-btn" hidden>Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Row 3: Farmer Corner Crop Rates (with Icon / Photo) -->
+        <section class="card admin-list-card">
+          <div class="admin-card-top">
+            <h3><i class="bi bi-flower2" aria-hidden="true"></i> शेतकरी कोपरा: बाजारभाव (Crop Rates, Icon &amp; Photo)</h3>
+            <button type="button" class="admin-reset-btn" id="reset-crops-btn">Reset Defaults</button>
+          </div>
+          <form class="contact-form admin-plain-form" id="crop-form">
+            <input type="hidden" id="crop-edit-id" value="" />
+            <div class="about-grid">
+              <div class="contact-form admin-plain-form">
+                <label for="crop-name">Crop Name</label>
+                <input type="text" id="crop-name" required placeholder="e.g., Tur / Arhar (तूर)" />
+
+                <label for="crop-badge">Badge Label</label>
+                <input type="text" id="crop-badge" required value="Govt MSP 2026–27" placeholder="e.g., Today Mandi Rate / Govt MSP 2026–27" />
+
+                <label for="crop-price">Rate / Price</label>
+                <input type="text" id="crop-price" required placeholder="e.g., ₹8,450" />
+
+                <label for="crop-unit">Unit</label>
+                <input type="text" id="crop-unit" required value="/ Quintal" placeholder="e.g., / Quintal" />
+              </div>
+
+              <div class="contact-form admin-plain-form">
+                <label for="crop-icon">Fallback Icon</label>
+                <select id="crop-icon">
+                  <option value="bi-flower2">Crop / Tur (Flower Icon)</option>
+                  <option value="bi-basket2-fill">Grain / Udid (Basket Icon)</option>
+                  <option value="bi-award-fill">Cotton / Kapas (Award Icon)</option>
+                  <option value="bi-tree-fill">Agriculture (Tree Icon)</option>
+                  <option value="bi-sun-fill">Kharif / Harvest (Sun Icon)</option>
+                  <option value="bi-graph-up-arrow">Mandi Rate (Chart Icon)</option>
+                </select>
+
+                <label for="crop-photo">Custom Crop Icon Photo URL (Optional)</label>
+                <input type="text" id="crop-photo" placeholder="Leave blank to use selected icon, or upload below" />
+
+                <label for="crop-file">Or Upload Crop Photo</label>
+                <input type="file" id="crop-file" accept="image/*" />
+
+                <label for="crop-note">Market Note / Mandi Info</label>
+                <input type="text" id="crop-note" placeholder="e.g., Nandura Mandi: ₹8,100 – ₹8,500" />
+              </div>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-primary" id="crop-submit-btn">Save Crop Rate</button>
+              <button type="button" class="admin-cancel-btn" id="crop-cancel-btn" hidden>Cancel Edit</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Lists -->
+        <section class="card admin-list-card">
+          <h3><i class="bi bi-images" aria-hidden="true"></i> Current Slider Photos</h3>
+          <div id="admin-slides-list" class="admin-items"></div>
+        </section>
+
+        <section class="card admin-list-card">
+          <h3><i class="bi bi-stars" aria-hidden="true"></i> Current ग्राम सुविचार</h3>
+          <div id="admin-suvichar-list" class="admin-items"></div>
+        </section>
+
+        <section class="card admin-list-card">
+          <h3><i class="bi bi-flower2" aria-hidden="true"></i> Current शेतकरी बाजारभाव Cards</h3>
+          <div id="admin-crops-list" class="admin-items"></div>
+        </section>
+
         <section class="card admin-list-card">
           <h3><i class="bi bi-card-list" aria-hidden="true"></i> Published Notices</h3>
           <div id="admin-notices-list" class="admin-items"></div>
         </section>
 
-        <!-- Existing Works -->
         <section class="card admin-list-card">
           <h3><i class="bi bi-hammer" aria-hidden="true"></i> Added Development Works</h3>
           <div id="admin-works-list" class="admin-items"></div>
         </section>
 
-        <!-- Citizen Inquiries -->
         <section class="card admin-list-card">
           <h3><i class="bi bi-inbox-fill" aria-hidden="true"></i> Citizen Inquiries &amp; Grievances</h3>
           <div id="admin-inquiries-list" class="admin-items"></div>

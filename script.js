@@ -402,14 +402,75 @@ const lightboxClose = document.querySelector("#lightbox-close");
 const lightboxPrev = document.querySelector("#lightbox-prev");
 const lightboxNext = document.querySelector("#lightbox-next");
 
-if (sliderTrack && dotsContainer) {
-  const slides = Array.from(sliderTrack.querySelectorAll(".slide"));
-  let currentIndex = 0;
-  let autoSlideTimer = null;
-  let isPaused = false;
-  let touchStartX = 0;
+let sliderSlides = [];
+let sliderDots = [];
+let sliderIndex = 0;
+let autoSlideTimer = null;
+let isSliderPaused = false;
 
-  slides.forEach((_, idx) => {
+function restartProgressAnimation() {
+  if (!progressBar) return;
+  progressBar.classList.remove("is-animating");
+  if (isSliderPaused) return;
+  void progressBar.offsetWidth;
+  progressBar.classList.add("is-animating");
+}
+
+function updateLightboxContent() {
+  if (!lightbox || lightbox.hidden || !sliderSlides[sliderIndex]) return;
+  const activeSlide = sliderSlides[sliderIndex];
+  const img = activeSlide.querySelector("img");
+  const titleEl = activeSlide.querySelector("figcaption strong");
+  if (lightboxImg && img) {
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+  }
+  if (lightboxCaption && titleEl) {
+    lightboxCaption.textContent = titleEl.textContent;
+  }
+}
+
+function goToSlide(index) {
+  if (!sliderTrack || !sliderSlides.length) return;
+  sliderIndex = (index + sliderSlides.length) % sliderSlides.length;
+  sliderTrack.style.transform = `translateX(-${sliderIndex * 100}%)`;
+  sliderDots.forEach((dot, i) => dot.classList.toggle("is-active", i === sliderIndex));
+  if (counterEl) {
+    counterEl.textContent = `${sliderIndex + 1} / ${sliderSlides.length}`;
+  }
+  updateLightboxContent();
+}
+
+function stopAutoSlide() {
+  if (autoSlideTimer) {
+    clearInterval(autoSlideTimer);
+    autoSlideTimer = null;
+  }
+  if (progressBar) {
+    progressBar.classList.remove("is-animating");
+  }
+}
+
+function startAutoSlide() {
+  stopAutoSlide();
+  if (isSliderPaused || sliderSlides.length <= 1) return;
+  restartProgressAnimation();
+  autoSlideTimer = setInterval(() => {
+    goToSlide(sliderIndex + 1);
+    restartProgressAnimation();
+  }, 4500);
+}
+
+function restartAutoSlide() {
+  if (!isSliderPaused) startAutoSlide();
+}
+
+function bindSliderItems() {
+  if (!sliderTrack || !dotsContainer) return;
+  sliderSlides = Array.from(sliderTrack.querySelectorAll(".slide"));
+  dotsContainer.innerHTML = "";
+
+  sliderSlides.forEach((slide, idx) => {
     const dot = document.createElement("button");
     dot.type = "button";
     dot.className = "slider-dot";
@@ -419,108 +480,68 @@ if (sliderTrack && dotsContainer) {
       restartAutoSlide();
     });
     dotsContainer.appendChild(dot);
+
+    slide.addEventListener("click", () => {
+      goToSlide(idx);
+      openLightbox();
+    });
+
+    const img = slide.querySelector("img");
+    if (img) {
+      img.addEventListener("error", () => slide.classList.add("is-fallback"));
+    }
   });
 
-  const dots = Array.from(dotsContainer.querySelectorAll(".slider-dot"));
+  sliderDots = Array.from(dotsContainer.querySelectorAll(".slider-dot"));
+  goToSlide(0);
+  startAutoSlide();
+}
 
-  function restartProgressAnimation() {
-    if (!progressBar) return;
-    progressBar.classList.remove("is-animating");
-    if (isPaused) return;
-    void progressBar.offsetWidth;
-    progressBar.classList.add("is-animating");
+function updateToggleButton() {
+  if (!toggleBtn) return;
+  const icon = toggleBtn.querySelector("i");
+  toggleBtn.setAttribute("aria-label", isSliderPaused ? "Play slideshow" : "Pause slideshow");
+  if (icon) {
+    icon.className = isSliderPaused ? "bi bi-play-fill" : "bi bi-pause-fill";
   }
+}
 
-  function updateLightboxContent() {
-    if (!lightbox || lightbox.hidden) return;
-    const activeSlide = slides[currentIndex];
-    const img = activeSlide.querySelector("img");
-    const titleEl = activeSlide.querySelector("figcaption strong");
-    if (lightboxImg && img) {
-      lightboxImg.src = img.currentSrc || img.src;
-      lightboxImg.alt = img.alt;
-    }
-    if (lightboxCaption && titleEl) {
-      lightboxCaption.textContent = titleEl.textContent;
-    }
-  }
+function openLightbox() {
+  if (!lightbox || !sliderSlides[sliderIndex] || sliderSlides[sliderIndex].classList.contains("is-fallback")) return;
+  lightbox.hidden = false;
+  updateLightboxContent();
+  stopAutoSlide();
+  if (lightboxClose) lightboxClose.focus();
+}
 
-  function goToSlide(index) {
-    currentIndex = (index + slides.length) % slides.length;
-    sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
-    dots.forEach((dot, i) => dot.classList.toggle("is-active", i === currentIndex));
-    if (counterEl) {
-      counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
-    }
-    updateLightboxContent();
-  }
+function closeLightbox() {
+  if (!lightbox) return;
+  lightbox.hidden = true;
+  restartAutoSlide();
+}
 
-  function startAutoSlide() {
-    stopAutoSlide();
-    if (isPaused) return;
-    restartProgressAnimation();
-    autoSlideTimer = setInterval(() => {
-      goToSlide(currentIndex + 1);
-      restartProgressAnimation();
-    }, 4500);
-  }
-
-  function stopAutoSlide() {
-    if (autoSlideTimer) {
-      clearInterval(autoSlideTimer);
-      autoSlideTimer = null;
-    }
-    if (progressBar) {
-      progressBar.classList.remove("is-animating");
-    }
-  }
-
-  function restartAutoSlide() {
-    if (!isPaused) startAutoSlide();
-  }
-
-  function updateToggleButton() {
-    if (!toggleBtn) return;
-    const icon = toggleBtn.querySelector("i");
-    toggleBtn.setAttribute("aria-label", isPaused ? "Play slideshow" : "Pause slideshow");
-    if (icon) {
-      icon.className = isPaused ? "bi bi-play-fill" : "bi bi-pause-fill";
-    }
-  }
-
-  function openLightbox() {
-    if (!lightbox || slides[currentIndex].classList.contains("is-fallback")) return;
-    lightbox.hidden = false;
-    updateLightboxContent();
-    stopAutoSlide();
-    if (lightboxClose) lightboxClose.focus();
-  }
-
-  function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.hidden = true;
-    restartAutoSlide();
-  }
+if (sliderTrack && dotsContainer) {
+  let touchStartX = 0;
 
   if (prevBtn) {
     prevBtn.addEventListener("click", () => {
-      goToSlide(currentIndex - 1);
+      goToSlide(sliderIndex - 1);
       restartAutoSlide();
     });
   }
 
   if (nextBtn) {
     nextBtn.addEventListener("click", () => {
-      goToSlide(currentIndex + 1);
+      goToSlide(sliderIndex + 1);
       restartAutoSlide();
     });
   }
 
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => {
-      isPaused = !isPaused;
+      isSliderPaused = !isSliderPaused;
       updateToggleButton();
-      if (isPaused) stopAutoSlide();
+      if (isSliderPaused) stopAutoSlide();
       else startAutoSlide();
     });
   }
@@ -537,10 +558,10 @@ if (sliderTrack && dotsContainer) {
 
     sliderCard.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft") {
-        goToSlide(currentIndex - 1);
+        goToSlide(sliderIndex - 1);
         restartAutoSlide();
       } else if (event.key === "ArrowRight") {
-        goToSlide(currentIndex + 1);
+        goToSlide(sliderIndex + 1);
         restartAutoSlide();
       }
     });
@@ -558,7 +579,7 @@ if (sliderTrack && dotsContainer) {
       (event) => {
         const diff = event.changedTouches[0].clientX - touchStartX;
         if (Math.abs(diff) > 40) {
-          goToSlide(diff > 0 ? currentIndex - 1 : currentIndex + 1);
+          goToSlide(diff > 0 ? sliderIndex - 1 : sliderIndex + 1);
           restartAutoSlide();
         }
       },
@@ -566,21 +587,9 @@ if (sliderTrack && dotsContainer) {
     );
   }
 
-  slides.forEach((slide, idx) => {
-    slide.addEventListener("click", () => {
-      goToSlide(idx);
-      openLightbox();
-    });
-
-    const img = slide.querySelector("img");
-    if (img) {
-      img.addEventListener("error", () => slide.classList.add("is-fallback"));
-    }
-  });
-
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-  if (lightboxPrev) lightboxPrev.addEventListener("click", () => goToSlide(currentIndex - 1));
-  if (lightboxNext) lightboxNext.addEventListener("click", () => goToSlide(currentIndex + 1));
+  if (lightboxPrev) lightboxPrev.addEventListener("click", () => goToSlide(sliderIndex - 1));
+  if (lightboxNext) lightboxNext.addEventListener("click", () => goToSlide(sliderIndex + 1));
 
   if (lightbox) {
     lightbox.addEventListener("click", (event) => {
@@ -591,12 +600,11 @@ if (sliderTrack && dotsContainer) {
   document.addEventListener("keydown", (event) => {
     if (!lightbox || lightbox.hidden) return;
     if (event.key === "Escape") closeLightbox();
-    if (event.key === "ArrowLeft") goToSlide(currentIndex - 1);
-    if (event.key === "ArrowRight") goToSlide(currentIndex + 1);
+    if (event.key === "ArrowLeft") goToSlide(sliderIndex - 1);
+    if (event.key === "ArrowRight") goToSlide(sliderIndex + 1);
   });
 
-  goToSlide(0);
-  startAutoSlide();
+  bindSliderItems();
 }
 
 // Graceful initials fallback for Panchayat Body photos
@@ -670,28 +678,101 @@ function escapeText(value) {
   return div.innerHTML;
 }
 
-// Load Admin-published Notices & Works (Supabase if configured, otherwise Demo Mode localStorage)
+// Render Admin-managed Slider Photos, Suvichar, Crop Rates, Notices & Works
+function renderDynamicSlides(slides) {
+  if (!sliderTrack || !slides || !slides.length) return;
+  sliderTrack.innerHTML = slides
+    .map(
+      (s) => `
+      <figure class="slide">
+        <img src="${escapeText(s.image_url)}" alt="${escapeText(s.title)}" loading="lazy" />
+        <figcaption>
+          <span class="slide-tag">${escapeText(s.tag)}</span>
+          <strong>${escapeText(s.title)}</strong>
+        </figcaption>
+      </figure>`
+    )
+    .join("");
+  bindSliderItems();
+}
+
+function renderDynamicSuvichar(items) {
+  const track = document.querySelector("#suvichar-track");
+  if (!track || !items || !items.length) return;
+  const groupHtml = items
+    .map(
+      (item) =>
+        `<span class="suvichar-item">${escapeText(item.text)}</span><span class="suvichar-sep" aria-hidden="true">•</span>`
+    )
+    .join("");
+  track.innerHTML = `
+    <div class="suvichar-group">${groupHtml}</div>
+    <div class="suvichar-group" aria-hidden="true">${groupHtml}</div>
+  `;
+}
+
+function renderDynamicCrops(items) {
+  const grid = document.querySelector("#crop-rates-grid");
+  if (!grid || !items || !items.length) return;
+  grid.innerHTML = items
+    .map((c) => {
+      const iconHtml = c.photo_url
+        ? `<img class="crop-photo-icon" src="${escapeText(c.photo_url)}" alt="${escapeText(c.crop_name)}" loading="lazy" />`
+        : `<div class="service-icon" aria-hidden="true"><i class="bi ${escapeText(c.icon_class || "bi-flower2")}"></i></div>`;
+      return `
+        <article class="crop-card">
+          <div class="crop-top">
+            ${iconHtml}
+            <span class="tag">${escapeText(c.badge_text)}</span>
+          </div>
+          <h3>${escapeText(c.crop_name)}</h3>
+          <p class="crop-price">${escapeText(c.price)} <span>${escapeText(c.unit || "/ Quintal")}</span></p>
+          <p class="crop-mandi">${escapeText(c.note || "")}</p>
+        </article>`;
+    })
+    .join("");
+}
+
 async function loadDynamicPortalData() {
   const supabaseClient = window.getSupabaseClient ? window.getSupabaseClient() : null;
   let notices = [];
   let works = [];
+  let slides = [];
+  let suvichar = [];
+  let crops = [];
 
   if (supabaseClient) {
-    const [noticesRes, worksRes] = await Promise.all([
+    const [noticesRes, worksRes, slidesRes, suvicharRes, cropsRes] = await Promise.all([
       supabaseClient.from("notices").select("*").order("notice_date", { ascending: false }).limit(5),
-      supabaseClient.from("works").select("*").order("created_at", { ascending: false }).limit(10)
+      supabaseClient.from("works").select("*").order("created_at", { ascending: false }).limit(10),
+      supabaseClient.from("slider_photos").select("*").order("sort_order", { ascending: true }),
+      supabaseClient.from("suvichar_items").select("*").order("sort_order", { ascending: true }),
+      supabaseClient.from("crop_rates").select("*").order("sort_order", { ascending: true })
     ]);
     if (!noticesRes.error && noticesRes.data) notices = noticesRes.data;
     if (!worksRes.error && worksRes.data) works = worksRes.data;
+    if (!slidesRes.error && slidesRes.data) slides = slidesRes.data;
+    if (!suvicharRes.error && suvicharRes.data) suvichar = suvicharRes.data;
+    if (!cropsRes.error && cropsRes.data) crops = cropsRes.data;
   } else {
     try {
       notices = JSON.parse(localStorage.getItem("alampur_notices") || "[]");
       works = JSON.parse(localStorage.getItem("alampur_works") || "[]");
+      slides = JSON.parse(localStorage.getItem("alampur_slides") || "[]");
+      suvichar = JSON.parse(localStorage.getItem("alampur_suvichar") || "[]");
+      crops = JSON.parse(localStorage.getItem("alampur_crops") || "[]");
     } catch {
       notices = [];
       works = [];
+      slides = [];
+      suvichar = [];
+      crops = [];
     }
   }
+
+  if (slides.length > 0) renderDynamicSlides(slides);
+  if (suvichar.length > 0) renderDynamicSuvichar(suvichar);
+  if (crops.length > 0) renderDynamicCrops(crops);
 
   const noticesSection = document.querySelector("#live-notices-section");
   const noticesList = document.querySelector("#public-notices-list");
