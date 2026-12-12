@@ -85,7 +85,7 @@
         </div>
 
         <!-- Front-Page Sliding Window (Photo Carousel) -->
-        <div class="slider-card" aria-label="Alampur Gram Panchayat Photo Gallery">
+        <div class="slider-card" tabindex="0" aria-label="Alampur Gram Panchayat Photo Gallery">
           <div class="slider-viewport">
             <div class="slider-track" id="photo-slider-track">
               <figure class="slide">
@@ -198,11 +198,23 @@
             <button type="button" class="slider-btn slider-next" id="slider-next" aria-label="Next photo">
               <i class="bi bi-chevron-right" aria-hidden="true"></i>
             </button>
+            <button type="button" class="slider-expand-btn" id="slider-expand" aria-label="View photo larger">
+              <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="slider-progress" aria-hidden="true">
+            <span class="slider-progress-bar" id="slider-progress-bar"></span>
           </div>
 
           <div class="slider-footer">
             <div class="slider-dots" id="slider-dots" role="tablist" aria-label="Choose a photo"></div>
-            <span class="slider-counter" id="slider-counter">1 / 8</span>
+            <div class="slider-meta-controls">
+              <button type="button" class="slider-toggle" id="slider-toggle" aria-label="Pause slideshow" title="Pause / Play">
+                <i class="bi bi-pause-fill" aria-hidden="true"></i>
+              </button>
+              <span class="slider-counter" id="slider-counter">1 / 8</span>
+            </div>
           </div>
         </div>
       </div>
@@ -464,10 +476,27 @@
           <h2>Panchayat Office Location</h2>
           <p>Reach out to the Gram Panchayat Karyalaya for local records and citizen assistance.</p>
           <ul class="contact-list">
-            <li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span><strong>Office:</strong> Gram Panchayat Karyalaya, Alampur, Taluka Nandura, Dist. Buldhana, Maharashtra – 443404</span></li>
+            <li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span><strong>Office:</strong> ALAMPUR GRAMPANCHAYAT OFFICE (VCXP+54Q), Alampur, Taluka Nandura, Dist. Buldhana, Maharashtra – 443404</span></li>
             <li><i class="bi bi-diagram-3-fill" aria-hidden="true"></i><span><strong>Taluka Block:</strong> Panchayat Samiti Nandura (~10 km)</span></li>
             <li><i class="bi bi-building-fill" aria-hidden="true"></i><span><strong>District HQ:</strong> Zilla Parishad Buldhana (~67 km)</span></li>
           </ul>
+
+          <div class="map-card">
+            <div class="map-card-header">
+              <span><i class="bi bi-pin-map-fill" aria-hidden="true"></i> Map View — Alampur GP Office</span>
+              <a href="https://maps.app.goo.gl/rQ8C98TXP2gWyxdg7" target="_blank" rel="noopener noreferrer">
+                Open in Maps <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+            <iframe
+              class="map-frame"
+              title="Alampur Gram Panchayat Office Location Map"
+              src="https://www.google.com/maps?q=20.898423,76.435133&z=16&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
         </div>
 
         <form class="contact-form" id="inquiry-form" action="#" method="post">
@@ -495,5 +524,22 @@
       <p>Data sourced from Meri Panchayat, eGramSwaraj &amp; Census 2011.</p>
     </div>
   </footer>
+
+  <!-- Interactive Photo Lightbox -->
+  <div class="lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo view">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">
+      <i class="bi bi-chevron-left" aria-hidden="true"></i>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">
+      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
 </body>
 </html>
