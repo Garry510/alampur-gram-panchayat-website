@@ -1155,7 +1155,61 @@ section[id] {
   transform: translateY(-1px);
 }
 
-/* Farmer Corner: Flowing MSP Strip, Animated Crop Cards & News */
+/* Farmer Corner: Floating Scroll Icons, Flowing MSP Strip & Animated Crop Cards */
+#farmers {
+  position: relative;
+  overflow: hidden;
+}
+
+#farmers > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.farmer-floating-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.float-farm-icon {
+  position: absolute;
+  font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+  color: var(--primary);
+  opacity: 0;
+  transform: translateY(32px) scale(0.8);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#farmers.in-view .float-farm-icon {
+  opacity: 0.14;
+  animation: farmDrift var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.f-icon-1 { top: 6%; left: 3%; --dur: 6.5s; --delay: 0s; color: #2e7d32; }
+.f-icon-2 { top: 8%; right: 4%; --dur: 7.5s; --delay: 0.4s; color: #e65100; }
+.f-icon-3 { top: 38%; left: 1.5%; --dur: 8s; --delay: 0.8s; color: #0284c7; }
+.f-icon-4 { top: 42%; right: 2%; --dur: 7s; --delay: 0.2s; color: #1b5e20; }
+.f-icon-5 { bottom: 26%; left: 3.5%; --dur: 8.5s; --delay: 1s; color: #b45309; }
+.f-icon-6 { bottom: 22%; right: 3.5%; --dur: 6.8s; --delay: 0.5s; color: #e65100; }
+.f-icon-7 { bottom: 5%; left: 12%; --dur: 7.8s; --delay: 1.2s; color: #2e7d32; }
+.f-icon-8 { bottom: 6%; right: 12%; --dur: 8.2s; --delay: 0.7s; color: #0284c7; }
+
+@keyframes farmDrift {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-14px) translateX(8px) rotate(8deg);
+  }
+  66% {
+    transform: translateY(-6px) translateX(-8px) rotate(-6deg);
+  }
+}
+
 .farmer-flow-bar {
   margin-bottom: 1.5rem;
   background: linear-gradient(90deg, #e8f5e9 0%, #fff8ef 50%, #e8f5e9 100%);
@@ -2030,8 +2084,13 @@ section[id] {
 
   .slider-progress-bar.is-animating,
   .crop-animated-icon,
-  .farmer-flow-track {
+  .farmer-flow-track,
+  #farmers.in-view .float-farm-icon {
     animation: none;
+  }
+
+  #farmers.in-view .float-farm-icon {
+    transform: none;
   }
 }
 

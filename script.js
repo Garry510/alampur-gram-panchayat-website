@@ -676,8 +676,24 @@ if ("IntersectionObserver" in window) {
     { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
   );
   revealTargets.forEach((el) => revealObserver.observe(el));
+
+  // Trigger floating farm & crop icons when scrolling into Farmer Corner
+  const farmersSection = document.querySelector("#farmers");
+  if (farmersSection) {
+    const farmersObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          farmersSection.classList.toggle("in-view", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.08 }
+    );
+    farmersObserver.observe(farmersSection);
+  }
 } else {
   revealTargets.forEach((el) => el.classList.add("is-visible"));
+  const farmersSection = document.querySelector("#farmers");
+  if (farmersSection) farmersSection.classList.add("in-view");
 }
 
 // Escape HTML helper for dynamic notices/works
