@@ -75,38 +75,51 @@
   </header>
 
   <main id="home">
-    <!-- Marathi Village Suvichar Slider (Before Hero & Image Slider Window) -->
+    <!-- Minimal Left-to-Right Marathi Village Suvichar Slider -->
     <section class="suvichar-band" aria-label="Marathi Village Suvichar Slider">
       <div class="container">
-        <div class="suvichar-card" id="suvichar-card" tabindex="0">
+        <div
+          class="suvichar-card"
+          id="suvichar-card"
+          tabindex="0"
+          role="region"
+          aria-label="ग्राम सुविचार — थांबवण्यासाठी क्लिक करा किंवा कर्सर ठेवा"
+        >
           <div class="suvichar-badge">
             <i class="bi bi-stars" aria-hidden="true"></i>
             <span>ग्राम सुविचार</span>
           </div>
 
-          <div class="suvichar-stage" aria-live="polite">
-            <span class="suvichar-topic" id="suvichar-topic">स्वच्छता</span>
-            <p class="suvichar-text" id="suvichar-text">
-              “स्वच्छ गाव, सुंदर गाव — निरोगी आणि समृद्ध अलमपुरचे ध्येय!”
-            </p>
-          </div>
-
-          <div class="suvichar-controls">
-            <div class="suvichar-dots" id="suvichar-dots" role="tablist" aria-label="Choose suvichar"></div>
-            <div class="suvichar-actions">
-              <button type="button" class="suvichar-btn" id="suvichar-prev" aria-label="मागील सुविचार">
-                <i class="bi bi-chevron-left" aria-hidden="true"></i>
-              </button>
-              <button type="button" class="suvichar-btn" id="suvichar-toggle" aria-label="सुविचार थांबवा" title="Pause / Play">
-                <i class="bi bi-pause-fill" aria-hidden="true"></i>
-              </button>
-              <button type="button" class="suvichar-btn" id="suvichar-next" aria-label="पुढील सुविचार">
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </button>
-              <button type="button" class="suvichar-copy-btn" id="suvichar-copy" aria-label="सुविचार कॉपी करा">
-                <i class="bi bi-clipboard" aria-hidden="true"></i> <span>कॉपी</span>
-              </button>
-              <span class="suvichar-counter" id="suvichar-counter">1 / 6</span>
+          <div class="suvichar-marquee">
+            <div class="suvichar-track" id="suvichar-track">
+              <div class="suvichar-group">
+                <span class="suvichar-item">“स्वच्छ गाव, सुंदर गाव — निरोगी आणि समृद्ध अलमपुरचे ध्येय!”</span>
+                <span class="suvichar-sep" aria-hidden="true">•</span>
+                <span class="suvichar-item">“एकजूट हीच गावाची खरी ताकद; ग्रामसभेत सहभागी व्हा, गावाचा विकास साधा.”</span>
+                <span class="suvichar-sep" aria-hidden="true">•</span>
+                <span class="suvichar-item">“पाणी अडवा, पाणी जिरवा — उज्ज्वल भविष्यासाठी पाण्याचा प्रत्येक थेंब वाचवा.”</span>
+                <span class="suvichar-sep" aria-hidden="true">•</span>
+                <span class="suvichar-item">“शिक्षित मुले, सक्षम गाव — प्रत्येक बालकाचा शिक्षणाचा हक्क जपूया.”</span>
+                <span class="suvichar-sep" aria-hidden="true">•</span>
+                <span class="suvichar-item">“झाडे लावा, झाडे जगवा — हरित अलमपुर हीच आपली ओळख.”</span>
+                <span class="suvichar-sep" aria-hidden="true">•</span>
+                <span class="suvichar-item">“ग्रामस्वराज्य हाच समृद्ध देशाचा पाया — पारदर्शक कारभार, सर्वांचा विकास.”</span>
+                <span class="suvichar-sep" aria-hidden="true">•</span>
+              </div>
+              <div class="suvichar-group" aria-hidden="true">
+                <span class="suvichar-item">“स्वच्छ गाव, सुंदर गाव — निरोगी आणि समृद्ध अलमपुरचे ध्येय!”</span>
+                <span class="suvichar-sep">•</span>
+                <span class="suvichar-item">“एकजूट हीच गावाची खरी ताकद; ग्रामसभेत सहभागी व्हा, गावाचा विकास साधा.”</span>
+                <span class="suvichar-sep">•</span>
+                <span class="suvichar-item">“पाणी अडवा, पाणी जिरवा — उज्ज्वल भविष्यासाठी पाण्याचा प्रत्येक थेंब वाचवा.”</span>
+                <span class="suvichar-sep">•</span>
+                <span class="suvichar-item">“शिक्षित मुले, सक्षम गाव — प्रत्येक बालकाचा शिक्षणाचा हक्क जपूया.”</span>
+                <span class="suvichar-sep">•</span>
+                <span class="suvichar-item">“झाडे लावा, झाडे जगवा — हरित अलमपुर हीच आपली ओळख.”</span>
+                <span class="suvichar-sep">•</span>
+                <span class="suvichar-item">“ग्रामस्वराज्य हाच समृद्ध देशाचा पाया — पारदर्शक कारभार, सर्वांचा विकास.”</span>
+                <span class="suvichar-sep">•</span>
+              </div>
             </div>
           </div>
         </div>
