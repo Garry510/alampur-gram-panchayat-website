@@ -202,6 +202,17 @@ section[id] {
   color: var(--primary);
 }
 
+.main-nav a.nav-admin-link {
+  color: var(--accent);
+  background-color: var(--accent-light);
+}
+
+.main-nav a.nav-admin-link:hover,
+.main-nav a.nav-admin-link:focus-visible {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
 /* Minimal Left-to-Right Marathi Suvichar Slider */
 .suvichar-band {
   background: linear-gradient(90deg, #fff8ef 0%, #f3f9f3 100%);

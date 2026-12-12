@@ -8,6 +8,7 @@ const TRANSLATIONS = {
     navWorks: "Works",
     navFarmers: "Farmers",
     navContact: "Contact",
+    navAdmin: "Admin",
     heroBadge: "Nandura Taluka • Buldhana District",
     heroTitle: "Alampur (अलमपुर) Gram Panchayat Portal",
     heroDesc:
@@ -158,6 +159,7 @@ const TRANSLATIONS = {
     navWorks: "विकासकामे",
     navFarmers: "शेतकरी",
     navContact: "संपर्क",
+    navAdmin: "अ‍ॅडमिन",
     heroBadge: "नांदुरा तालुका • बुलढाणा जिल्हा",
     heroTitle: "अलमपुर ग्रामपंचायत नागरिक पोर्टल",
     heroDesc:
