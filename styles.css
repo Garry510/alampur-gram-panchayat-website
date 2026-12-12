@@ -1151,20 +1151,91 @@ section[id] {
   transform: translateY(-1px);
 }
 
-/* Farmer Corner: Crop Rates & News */
+/* Farmer Corner: Flowing MSP Strip, Animated Crop Cards & News */
+.farmer-flow-bar {
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, #e8f5e9 0%, #fff8ef 50%, #e8f5e9 100%);
+  border: 1px solid #cce3cc;
+  border-radius: 999px;
+  padding: 0.48rem 0.9rem;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+.farmer-flow-track {
+  display: flex;
+  width: max-content;
+  animation: suvicharRightToLeft 26s linear infinite;
+}
+
+.farmer-flow-bar:hover .farmer-flow-track {
+  animation-play-state: paused;
+}
+
+.farmer-flow-group {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding-right: 1.15rem;
+  font-size: 0.88rem;
+  color: var(--primary-dark);
+  white-space: nowrap;
+}
+
+.farmer-flow-group i {
+  color: var(--accent);
+  margin-right: 0.25rem;
+}
+
+.farmer-flow-group strong {
+  color: var(--accent);
+}
+
+.flow-dot {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.crop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+}
+
 .crop-card {
+  position: relative;
+  overflow: hidden;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-top: 3px solid var(--primary);
   border-radius: var(--radius);
   padding: 1.35rem;
   box-shadow: var(--shadow);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-top-color 0.28s ease;
+}
+
+.crop-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.crop-card:hover::before {
+  left: 145%;
 }
 
 .crop-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(18, 65, 22, 0.12);
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(18, 65, 22, 0.14);
+  border-top-color: var(--accent);
 }
 
 .crop-top {
@@ -1172,6 +1243,41 @@ section[id] {
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.5rem;
+}
+
+.crop-animated-icon {
+  background: linear-gradient(135deg, #e8f5e9 0%, #fff3e0 100%);
+  border: 1px solid #cce3cc;
+  box-shadow: 0 4px 10px rgba(27, 94, 32, 0.12);
+  animation: cropFloat 3.4s ease-in-out infinite;
+  transition: transform 0.28s ease, background 0.28s ease, color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.crop-udid .crop-animated-icon {
+  animation-delay: 0.65s;
+}
+
+.crop-kapas .crop-animated-icon {
+  animation-delay: 1.3s;
+}
+
+@keyframes cropFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(4deg);
+  }
+}
+
+.crop-card:hover .crop-animated-icon,
+.crop-card:active .crop-animated-icon {
+  animation-play-state: paused;
+  transform: scale(1.12) rotate(-6deg);
+  background: linear-gradient(135deg, var(--primary) 0%, #2e7d32 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(27, 94, 32, 0.25);
 }
 
 .crop-icon-wrap {
@@ -1266,6 +1372,19 @@ section[id] {
   color: var(--accent);
 }
 
+.news-refresh-btn.is-spinning i {
+  animation: spinOnce 0.65s linear infinite;
+}
+
+@keyframes spinOnce {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .news-list {
   display: grid;
   gap: 0.7rem;
@@ -1274,6 +1393,11 @@ section[id] {
 .news-item {
   padding-top: 0.65rem;
   border-top: 1px solid var(--border);
+  transition: transform 0.2s ease;
+}
+
+.news-item:hover {
+  transform: translateX(4px);
 }
 
 .news-item:first-child {
@@ -1900,7 +2024,9 @@ section[id] {
     transform: none;
   }
 
-  .slider-progress-bar.is-animating {
+  .slider-progress-bar.is-animating,
+  .crop-animated-icon,
+  .farmer-flow-track {
     animation: none;
   }
 }
@@ -1909,6 +2035,7 @@ section[id] {
 @media (max-width: 900px) {
   .hero-grid,
   .three-col,
+  .crop-grid,
   .contact-grid {
     grid-template-columns: 1fr;
   }

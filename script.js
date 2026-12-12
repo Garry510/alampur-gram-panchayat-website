@@ -891,6 +891,7 @@ async function loadFarmerNews() {
 
   newsExpanded = false;
   if (toggleMoreNewsBtn) toggleMoreNewsBtn.hidden = true;
+  if (refreshNewsBtn) refreshNewsBtn.classList.add("is-spinning");
   farmerNewsList.innerHTML = `<p class="news-status">ताज्या मराठी कृषी बातम्या लोड होत आहेत...</p>`;
 
   const rssUrl =
@@ -947,6 +948,8 @@ async function loadFarmerNews() {
         <span>Google मराठी कृषी बातम्या उघडा</span>
         <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
       </a>`;
+  } finally {
+    if (refreshNewsBtn) refreshNewsBtn.classList.remove("is-spinning");
   }
 }
 
