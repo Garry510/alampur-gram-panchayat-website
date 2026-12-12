@@ -68,6 +68,7 @@
           <li><a href="#profile" data-i18n="navProfile">Profile</a></li>
           <li><a href="#services" data-i18n="navServices">Services</a></li>
           <li><a href="#works" data-i18n="navWorks">Works</a></li>
+          <li><a href="#farmers" data-i18n="navFarmers">Farmers</a></li>
           <li><a href="#contact" data-i18n="navContact">Contact</a></li>
         </ul>
       </nav>
@@ -518,8 +519,92 @@
       </div>
     </section>
 
+    <!-- Farmer Corner: Tur, Udid, Kapas Rates, Live Agri News & Tips -->
+    <section class="section" id="farmers">
+      <div class="container">
+        <div class="section-heading">
+          <h2 data-i18n="farmersHeading">Farmer Corner: Crop Rates &amp; Agri News</h2>
+          <p data-i18n="farmersSub">Official 2026–27 Govt MSP for Tur, Udid &amp; Kapas, live Maharashtra farmer news, and farming tips.</p>
+        </div>
+
+        <!-- Crop Rates Grid -->
+        <div class="cards-grid three-col crop-grid">
+          <article class="crop-card">
+            <div class="crop-top">
+              <div class="service-icon" aria-hidden="true"><i class="bi bi-flower2"></i></div>
+              <span class="tag" data-i18n="mspTag">Govt MSP 2026–27</span>
+            </div>
+            <h3 data-i18n="cropTurName">Tur / Arhar (तूर)</h3>
+            <p class="crop-price">₹8,450 <span data-i18n="perQuintal">/ Quintal</span></p>
+            <p class="crop-mandi" id="mandi-tur" data-i18n="mandiPrompt">
+              Check live Nandura / Buldhana mandi price on Agmarknet below.
+            </p>
+          </article>
+
+          <article class="crop-card">
+            <div class="crop-top">
+              <div class="service-icon" aria-hidden="true"><i class="bi bi-basket2-fill"></i></div>
+              <span class="tag" data-i18n="mspTag">Govt MSP 2026–27</span>
+            </div>
+            <h3 data-i18n="cropUdidName">Udid / Black Gram (उडीद)</h3>
+            <p class="crop-price">₹8,200 <span data-i18n="perQuintal">/ Quintal</span></p>
+            <p class="crop-mandi" id="mandi-udid" data-i18n="mandiPrompt">
+              Check live Nandura / Buldhana mandi price on Agmarknet below.
+            </p>
+          </article>
+
+          <article class="crop-card">
+            <div class="crop-top">
+              <div class="service-icon" aria-hidden="true"><i class="bi bi-award-fill"></i></div>
+              <span class="tag" data-i18n="mspTag">Govt MSP 2026–27</span>
+            </div>
+            <h3 data-i18n="cropKapasName">Kapas / Cotton (कापूस)</h3>
+            <p class="crop-price">₹8,267 <span data-i18n="perQuintal">/ Quintal</span></p>
+            <p class="crop-mandi" id="mandi-kapas" data-i18n="mandiKapasSub">
+              Medium Staple Govt MSP • Check daily mandi rates on Agmarknet.
+            </p>
+          </article>
+        </div>
+
+        <div class="portal-strip mandi-links">
+          <a class="portal-pill" href="https://agmarknet.gov.in/" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-graph-up-arrow" aria-hidden="true"></i> <span data-i18n="btnAgmarknet">Live Mandi Rates (Agmarknet)</span> <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          </a>
+          <a class="portal-pill" href="https://enam.gov.in/web/" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-shop" aria-hidden="true"></i> <span data-i18n="btnEnam">e-NAM Market Portal</span> <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- Live Farmer News & Tips -->
+        <div class="about-grid farmer-bottom-grid">
+          <div class="card">
+            <div class="news-card-header">
+              <h3><i class="bi bi-newspaper" aria-hidden="true"></i> <span data-i18n="newsHeading">Latest Farmer &amp; Agri News</span></h3>
+              <button type="button" class="news-refresh-btn" id="refresh-news-btn" aria-label="Refresh farmer news">
+                <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> <span data-i18n="btnRefresh">Refresh</span>
+              </button>
+            </div>
+            <div class="news-list" id="farmer-news-list" aria-live="polite">
+              <p class="news-status" data-i18n="newsLoading">Loading latest agriculture news...</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3><i class="bi bi-lightbulb-fill" aria-hidden="true"></i> <span data-i18n="tipsHeading">Farmer Tips &amp; Advisories</span></h3>
+            <ul class="clean-list">
+              <li data-i18n="tip1"><strong>e-Pik Pahani &amp; PMFBY:</strong> Register seasonal crops on the e-Pik Pahani app on time for crop insurance and MSP procurement eligibility. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=e+pik+pahani+maharashtra+marathi+guide" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube Guide</a></li>
+              <li data-i18n="tip2"><strong>Soil Health Testing:</strong> Test soil before sowing Tur, Udid, and Cotton to balance NPK and micronutrient fertilizers. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=mati+parikshan+sample+kase+ghyave+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a></li>
+              <li data-i18n="tip3"><strong>Pest Monitoring (IPM):</strong> Use pheromone and yellow sticky traps early to monitor Cotton bollworm and Tur pod borer. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=kapus+tur+kamgandh+saple+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a></li>
+              <li data-i18n="tip4"><strong>PM-KISAN &amp; DBT Check:</strong> Keep e-KYC completed and Aadhaar seeded with your bank account for uninterrupted installment credits. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=pm+kisan+ekyc+dbt+check+marathi" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube Guide</a></li>
+              <li data-i18n="tip5"><strong>Water Conservation:</strong> Adopt drip/sprinkler irrigation and farm bunding (पाणी अडवा, पाणी जिरवा) to protect Kharif yields during dry spells. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=thibak+sinchan+pani+adva+pani+jirva+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact Section -->
-    <section class="section" id="contact">
+    <section class="section section-alt" id="contact">
       <div class="container contact-grid">
         <div class="contact-info">
           <h2 data-i18n="contactHeading">Panchayat Office Location</h2>

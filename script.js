@@ -6,6 +6,7 @@ const TRANSLATIONS = {
     navProfile: "Profile",
     navServices: "Services",
     navWorks: "Works",
+    navFarmers: "Farmers",
     navContact: "Contact",
     heroBadge: "Nandura Taluka • Buldhana District",
     heroTitle: "Alampur (अलमपुर) Gram Panchayat Portal",
@@ -116,6 +117,27 @@ const TRANSLATIONS = {
     work3: "<strong>Electric Connection (2025–26):</strong> Est. ₹3,03,855 | Exp. ₹3,01,313",
     work4: "<strong>Store Room in GP Bhawan (2024–25):</strong> Est. ₹3,64,626 | Exp. ₹3,60,444",
     work5: "<strong>Piped Water Supply &amp; Solar Lights (2024–25):</strong> Est. ₹2,75,000 &amp; ₹77,385",
+    farmersHeading: "Farmer Corner: Crop Rates &amp; Agri News",
+    farmersSub:
+      "Official 2026–27 Govt MSP for Tur, Udid &amp; Kapas, live Maharashtra farmer news, and farming tips.",
+    mspTag: "Govt MSP 2026–27",
+    cropTurName: "Tur / Arhar (तूर)",
+    cropUdidName: "Udid / Black Gram (उडीद)",
+    cropKapasName: "Kapas / Cotton (कापूस)",
+    perQuintal: "/ Quintal",
+    mandiPrompt: "Check live Nandura / Buldhana mandi price on Agmarknet below.",
+    mandiKapasSub: "Medium Staple Govt MSP • Check daily mandi rates on Agmarknet.",
+    btnAgmarknet: "Live Mandi Rates (Agmarknet)",
+    btnEnam: "e-NAM Market Portal",
+    newsHeading: "Latest Marathi Agri News",
+    btnRefresh: "Refresh",
+    newsLoading: "Loading latest agriculture news...",
+    tipsHeading: "Farmer Tips &amp; Advisories",
+    tip1: '<strong>e-Pik Pahani &amp; PMFBY:</strong> Register seasonal crops on the e-Pik Pahani app on time for crop insurance and MSP procurement eligibility. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=e+pik+pahani+maharashtra+marathi+guide" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube Guide</a>',
+    tip2: '<strong>Soil Health Testing:</strong> Test soil before sowing Tur, Udid, and Cotton to balance NPK and micronutrient fertilizers. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=mati+parikshan+sample+kase+ghyave+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a>',
+    tip3: '<strong>Pest Monitoring (IPM):</strong> Use pheromone and yellow sticky traps early to monitor Cotton bollworm and Tur pod borer. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=kapus+tur+kamgandh+saple+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a>',
+    tip4: '<strong>PM-KISAN &amp; DBT Check:</strong> Keep e-KYC completed and Aadhaar seeded with your bank account for uninterrupted installment credits. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=pm+kisan+ekyc+dbt+check+marathi" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube Guide</a>',
+    tip5: '<strong>Water Conservation:</strong> Adopt drip/sprinkler irrigation and farm bunding (पाणी अडवा, पाणी जिरवा) to protect Kharif yields during dry spells. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=thibak+sinchan+pani+adva+pani+jirva+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a>',
     contactHeading: "Panchayat Office Location",
     contactSub:
       "Reach out to the Gram Panchayat Karyalaya for local records and citizen assistance.",
@@ -143,6 +165,7 @@ const TRANSLATIONS = {
     navProfile: "गाव माहिती",
     navServices: "नागरिक सेवा",
     navWorks: "विकासकामे",
+    navFarmers: "शेतकरी",
     navContact: "संपर्क",
     heroBadge: "नांदुरा तालुका • बुलढाणा जिल्हा",
     heroTitle: "अलमपुर ग्रामपंचायत नागरिक पोर्टल",
@@ -247,6 +270,27 @@ const TRANSLATIONS = {
     work3: "<strong>विद्युत जोडणी (२०२५–२६):</strong> अंदाज ₹३,०३,८५५ | खर्च ₹३,०१,३१३",
     work4: "<strong>ग्रामपंचायत भवन स्टोअर रूम (२०२४–२५):</strong> अंदाज ₹३,६४,६२६ | खर्च ₹३,६०,४४४",
     work5: "<strong>नळ पाणीपुरवठा व सोलर लाईट (२०२४–२५):</strong> अंदाज ₹२,७५,००० व ₹७७,३८५",
+    farmersHeading: "शेतकरी कोपरा: बाजारभाव व कृषी बातम्या",
+    farmersSub:
+      "तूर, उडीद आणि कापूस यासाठी २०२६–२७ शासन हमीभाव (MSP), ताज्या कृषी बातम्या आणि शेती सल्ला.",
+    mspTag: "हमीभाव २०२६–२७",
+    cropTurName: "तूर (Tur / Arhar)",
+    cropUdidName: "उडीद (Udid / Black Gram)",
+    cropKapasName: "कापूस (Kapas / Cotton)",
+    perQuintal: "/ क्विंटल",
+    mandiPrompt: "नांदुरा / बुलढाणा बाजार समितीचे थेट दर खालील Agmarknet वर पहा.",
+    mandiKapasSub: "मध्यम धागा शासन हमीभाव • दैनंदिन बाजारभाव Agmarknet वर पहा.",
+    btnAgmarknet: "थेट बाजारभाव (Agmarknet)",
+    btnEnam: "e-NAM बाजार पोर्टल",
+    newsHeading: "ताज्या मराठी कृषी बातम्या",
+    btnRefresh: "रिफ्रेश",
+    newsLoading: "ताज्या कृषी बातम्या लोड होत आहेत...",
+    tipsHeading: "शेतकरी सल्ला व कृषी टिप्स",
+    tip1: '<strong>ई-पीक पाहणी व पीक विमा:</strong> पीक विमा व हमीभाव खरेदीसाठी ई-पीक पाहणी अ‍ॅपवर पिकांची नोंद वेळेवर करा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=e+pik+pahani+maharashtra+marathi+guide" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube मार्गदर्शन</a>',
+    tip2: '<strong>माती परीक्षण:</strong> तूर, उडीद आणि कापूस पेरणीपूर्वी माती परीक्षण करून खतांचे संतुलित प्रमाण वापरा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=mati+parikshan+sample+kase+ghyave+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a>',
+    tip3: '<strong>एकात्मिक कीड व्यवस्थापन:</strong> कापसावरील बोंडअळी आणि तुरीवरील शेंगा पोखरणाऱ्या अळीसाठी कामगंध व पिवळे चिकट सापळे लावा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=kapus+tur+kamgandh+saple+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a>',
+    tip4: '<strong>PM-KISAN व DBT तपासणी:</strong> हप्ते वेळेवर मिळण्यासाठी e-KYC आणि बँक खात्याशी आधार संलग्न (DBT) तपासा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=pm+kisan+ekyc+dbt+check+marathi" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube मार्गदर्शन</a>',
+    tip5: '<strong>जलसंधारण व ठिबक सिंचन:</strong> पावसातील खंड काळात पिकांचे संरक्षण करण्यासाठी ठिबक सिंचन व बांधबंदिस्तीचा अवलंब करा. <a class="yt-inline-link" href="https://www.youtube.com/results?search_query=thibak+sinchan+pani+adva+pani+jirva+marathi+DIY" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube DIY</a>',
     contactHeading: "ग्रामपंचायत कार्यालय ठिकाण",
     contactSub: "कागदपत्रे व मदतीसाठी अलमपुर ग्रामपंचायत कार्यालयाशी संपर्क साधा.",
     addrOffice:
@@ -792,3 +836,121 @@ if (suvicharCard) {
     }
   });
 }
+
+// Live Farmer & Agriculture News via Google News RSS -> rss2json (Marathi only)
+const farmerNewsList = document.querySelector("#farmer-news-list");
+const refreshNewsBtn = document.querySelector("#refresh-news-btn");
+
+async function loadFarmerNews() {
+  if (!farmerNewsList) return;
+
+  farmerNewsList.innerHTML = `<p class="news-status">ताज्या मराठी कृषी बातम्या लोड होत आहेत...</p>`;
+
+  const rssUrl =
+    "https://news.google.com/rss/search?q=%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0+%E0%A4%B6%E0%A5%87%E0%A4%A4%E0%A4%95%E0%A4%B0%E0%A5%80+%E0%A4%95%E0%A4%BE%E0%A4%AA%E0%A5%82%E0%A4%B8+%E0%A4%A4%E0%A5%82%E0%A4%B0+%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A5%80&hl=mr&gl=IN&ceid=IN:mr";
+
+  const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+
+  try {
+    const response = await fetch(apiUrl);
+    if (!response.ok) throw new Error("News fetch failed");
+    const data = await response.json();
+    const items = Array.isArray(data.items) ? data.items.slice(0, 5) : [];
+
+    if (!items.length) throw new Error("No items");
+
+    farmerNewsList.innerHTML = items
+      .map((item) => {
+        const dateStr = item.pubDate
+          ? new Date(item.pubDate.replace(" ", "T")).toLocaleDateString("mr-IN", {
+              day: "numeric",
+              month: "short",
+              year: "numeric"
+            })
+          : "";
+        const cleanTopic = String(item.title || "").split(" - ")[0].trim();
+        const ytNewsUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
+          `${cleanTopic} मराठी कृषी बातम्या`
+        )}`;
+        return `
+          <article class="news-item">
+            <a href="${escapeText(item.link)}" target="_blank" rel="noopener noreferrer">
+              ${escapeText(item.title)}
+            </a>
+            <div class="news-meta-row">
+              <span class="news-meta">${escapeText(dateStr)}</span>
+              <a class="yt-inline-link" href="${ytNewsUrl}" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-youtube" aria-hidden="true"></i> YouTube बातम्या
+              </a>
+            </div>
+          </article>`;
+      })
+      .join("");
+  } catch {
+    const fallbackUrl =
+      "https://news.google.com/search?q=%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0+%E0%A4%B6%E0%A5%87%E0%A4%A4%E0%A4%95%E0%A4%B0%E0%A5%80+%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A5%80&hl=mr&gl=IN&ceid=IN:mr";
+    const ytFallbackUrl =
+      "https://www.youtube.com/results?search_query=%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0+%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A5%80+%E0%A4%AC%E0%A4%BE%E0%A4%A4%E0%A4%AE%E0%A5%8D%E0%A4%AF%E0%A4%BE+%E0%A4%A4%E0%A5%82%E0%A4%B0+%E0%A4%95%E0%A4%BE%E0%A4%AA%E0%A5%82%E0%A4%B8";
+    farmerNewsList.innerHTML = `
+      <p class="news-status">
+        थेट मराठी बातम्या लोड होऊ शकल्या नाहीत. ताज्या कृषी बातम्या थेट येथे पहा:
+      </p>
+      <div class="news-fallback-actions">
+        <a class="portal-pill" href="${fallbackUrl}" target="_blank" rel="noopener noreferrer">
+          <i class="bi bi-newspaper" aria-hidden="true"></i>
+          <span>Google मराठी कृषी बातम्या</span>
+          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <a class="portal-pill" href="${ytFallbackUrl}" target="_blank" rel="noopener noreferrer">
+          <i class="bi bi-youtube" aria-hidden="true"></i>
+          <span>YouTube मराठी कृषी बातम्या</span>
+          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </div>`;
+  }
+}
+
+if (refreshNewsBtn) {
+  refreshNewsBtn.addEventListener("click", loadFarmerNews);
+}
+
+loadFarmerNews();
+
+// Optional live Agmarknet Mandi Prices via data.gov.in (when DATA_GOV_API_KEY is set)
+async function loadMandiPrices() {
+  const cfg = window.ALAMPUR_CONFIG || {};
+  if (!cfg.DATA_GOV_API_KEY) return;
+
+  const targets = [
+    { id: "#mandi-tur", commodity: "Arhar (Tur/Red Gram)(Whole)" },
+    { id: "#mandi-udid", commodity: "Black Gram (Urd Beans)(Whole)" },
+    { id: "#mandi-kapas", commodity: "Cotton" }
+  ];
+
+  for (const target of targets) {
+    const el = document.querySelector(target.id);
+    if (!el) continue;
+    try {
+      const url = `https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=${encodeURIComponent(
+        cfg.DATA_GOV_API_KEY
+      )}&format=json&limit=20&filters[state]=Maharashtra&filters[commodity]=${encodeURIComponent(
+        target.commodity
+      )}`;
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const json = await res.json();
+      const records = Array.isArray(json.records) ? json.records : [];
+      if (!records.length) continue;
+
+      const buldhana = records.find(
+        (r) => String(r.district || "").toLowerCase().includes("buld")
+      );
+      const pick = buldhana || records[0];
+      el.textContent = `Mandi (${pick.market}, ${pick.district}): ₹${pick.modal_price}/qtl (${pick.arrival_date})`;
+    } catch {
+      // Keep default MSP/Agmarknet note on network error
+    }
+  }
+}
+
+loadMandiPrices();

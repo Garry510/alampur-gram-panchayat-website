@@ -4,11 +4,14 @@
 //    and paste your Project URL and Anon Public Key below.
 // 2) Optionally, for email-only inquiry notifications without Supabase:
 //    Get a free access key at https://web3forms.com and paste it below.
+// 3) Optionally, for live Agmarknet Mandi rates (Tur, Udid, Kapas) in Farmer Corner:
+//    Get a free API key at https://data.gov.in and paste it below.
 
 window.ALAMPUR_CONFIG = {
   SUPABASE_URL: "",
   SUPABASE_ANON_KEY: "",
-  WEB3FORMS_ACCESS_KEY: ""
+  WEB3FORMS_ACCESS_KEY: "",
+  DATA_GOV_API_KEY: ""
 };
 
 window.isSupabaseConfigured = function () {
