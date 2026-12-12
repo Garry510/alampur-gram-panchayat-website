@@ -5,7 +5,7 @@ const TRANSLATIONS = {
     navBody: "Body",
     navProfile: "Profile",
     navServices: "Services",
-    navWorks: "Works & Funds",
+    navWorks: "Works",
     navContact: "Contact",
     heroBadge: "Nandura Taluka • Buldhana District",
     heroTitle: "Alampur (अलमपुर) Gram Panchayat Portal",
@@ -107,9 +107,8 @@ const TRANSLATIONS = {
     svc6Doc1: "Written Application or Online Inquiry Form",
     svc6Doc2: "Supporting Photo or Document (if any)",
     svc6Doc3: "Full Name & Ward Number",
-    worksHeading: "Development Works & Financial Summary",
-    worksSub:
-      "Key XV Finance Commission works and eGramSwaraj fund summary for Alampur GP.",
+    worksHeading: "Development Works",
+    worksSub: "Key XV Finance Commission works for Alampur Gram Panchayat.",
     recentWorksTitle: "Recent Works (XV Finance Commission)",
     work1:
       "<strong>Construction of Roads (2025–26):</strong> Est. ₹90,000 | Exp. ₹80,969 &amp; Est. ₹1,00,000 | Exp. ₹1,00,000",
@@ -117,14 +116,6 @@ const TRANSLATIONS = {
     work3: "<strong>Electric Connection (2025–26):</strong> Est. ₹3,03,855 | Exp. ₹3,01,313",
     work4: "<strong>Store Room in GP Bhawan (2024–25):</strong> Est. ₹3,64,626 | Exp. ₹3,60,444",
     work5: "<strong>Piped Water Supply &amp; Solar Lights (2024–25):</strong> Est. ₹2,75,000 &amp; ₹77,385",
-    fundTitle: "Fund Summary (eGramSwaraj)",
-    fund1:
-      "<strong>FY 2026–2027:</strong> Opening ₹4,91,961 | Expected ₹41,47,300 | Expenditure ₹3,26,779",
-    fund2:
-      "<strong>FY 2025–2026:</strong> Opening ₹27,16,978 | Received ₹24,51,894 | Expenditure ₹64,82,917",
-    fund3:
-      "<strong>FY 2024–2025:</strong> Opening ₹4,58,341 | Received ₹49,59,719 | Expenditure ₹45,49,704",
-    fund4: "<strong>PAI Assessment (2023–24):</strong> Overall Score 54.1 (Grade C)",
     contactHeading: "Panchayat Office Location",
     contactSub:
       "Reach out to the Gram Panchayat Karyalaya for local records and citizen assistance.",
@@ -151,7 +142,7 @@ const TRANSLATIONS = {
     navBody: "पदाधिकारी",
     navProfile: "गाव माहिती",
     navServices: "नागरिक सेवा",
-    navWorks: "कामे व निधी",
+    navWorks: "विकासकामे",
     navContact: "संपर्क",
     heroBadge: "नांदुरा तालुका • बुलढाणा जिल्हा",
     heroTitle: "अलमपुर ग्रामपंचायत नागरिक पोर्टल",
@@ -247,8 +238,8 @@ const TRANSLATIONS = {
     svc6Doc1: "लेखी अर्ज किंवा ऑनलाइन तक्रार फॉर्म",
     svc6Doc2: "संबंधित फोटो किंवा कागदपत्र (असल्यास)",
     svc6Doc3: "पूर्ण नाव व वॉर्ड क्रमांक",
-    worksHeading: "विकासकामे व आर्थिक तपशील",
-    worksSub: "अलमपुर ग्रामपंचायतीची १५ वा वित्त आयोग कामे आणि eGramSwaraj निधी माहिती.",
+    worksHeading: "विकासकामे",
+    worksSub: "अलमपुर ग्रामपंचायतीची प्रमुख १५ वा वित्त आयोग विकासकामे.",
     recentWorksTitle: "प्रमुख विकासकामे (१५ वा वित्त आयोग)",
     work1:
       "<strong>रस्ते बांधकाम (२०२५–२६):</strong> अंदाज ₹९०,००० | खर्च ₹८०,९६९ व अंदाज ₹१,००,००० | खर्च ₹१,००,०००",
@@ -256,11 +247,6 @@ const TRANSLATIONS = {
     work3: "<strong>विद्युत जोडणी (२०२५–२६):</strong> अंदाज ₹३,०३,८५५ | खर्च ₹३,०१,३१३",
     work4: "<strong>ग्रामपंचायत भवन स्टोअर रूम (२०२४–२५):</strong> अंदाज ₹३,६४,६२६ | खर्च ₹३,६०,४४४",
     work5: "<strong>नळ पाणीपुरवठा व सोलर लाईट (२०२४–२५):</strong> अंदाज ₹२,७५,००० व ₹७७,३८५",
-    fundTitle: "निधी सारांश (eGramSwaraj)",
-    fund1: "<strong>सन २०२६–२०२७:</strong> शिल्लक ₹४,९१,९६१ | अपेक्षित ₹४१,४७,३०० | खर्च ₹३,२६,७७९",
-    fund2: "<strong>सन २०२५–२०२६:</strong> शिल्लक ₹२७,१६,९७८ | प्राप्त ₹२४,५१,८९४ | खर्च ₹६४,८२,९१७",
-    fund3: "<strong>सन २०२४–२०२५:</strong> शिल्लक ₹४,५८,३४१ | प्राप्त ₹४९,५९,७१९ | खर्च ₹४५,४९,७०४",
-    fund4: "<strong>PAI मूल्यांकन (२०२३–२४):</strong> एकूण गुण ५४.१ (श्रेणी C)",
     contactHeading: "ग्रामपंचायत कार्यालय ठिकाण",
     contactSub: "कागदपत्रे व मदतीसाठी अलमपुर ग्रामपंचायत कार्यालयाशी संपर्क साधा.",
     addrOffice:
@@ -786,4 +772,176 @@ if (inquiryForm && formFeedback) {
 const yearElement = document.querySelector("#current-year");
 if (yearElement) {
   yearElement.textContent = String(new Date().getFullYear());
+}
+
+// Interactive Marathi Village Suvichar Slider (6 Slogans)
+const SUVICHAR_LIST = [
+  {
+    topic: "स्वच्छता",
+    text: "“स्वच्छ गाव, सुंदर गाव — निरोगी आणि समृद्ध अलमपुरचे ध्येय!”"
+  },
+  {
+    topic: "ग्रामसभा व एकजूट",
+    text: "“एकजूट हीच गावाची खरी ताकद; ग्रामसभेत सहभागी व्हा, गावाचा विकास साधा.”"
+  },
+  {
+    topic: "जलसंधारण",
+    text: "“पाणी अडवा, पाणी जिरवा — उज्ज्वल भविष्यासाठी पाण्याचा प्रत्येक थेंब वाचवा.”"
+  },
+  {
+    topic: "शिक्षण",
+    text: "“शिक्षित मुले, सक्षम गाव — प्रत्येक बालकाचा शिक्षणाचा हक्क जपूया.”"
+  },
+  {
+    topic: "हरित गाव",
+    text: "“झाडे लावा, झाडे जगवा — हरित अलमपुर हीच आपली ओळख.”"
+  },
+  {
+    topic: "ग्रामस्वराज्य",
+    text: "“ग्रामस्वराज्य हाच समृद्ध देशाचा पाया — पारदर्शक कारभार, सर्वांचा विकास.”"
+  }
+];
+
+const suvicharCard = document.querySelector("#suvichar-card");
+const suvicharTopic = document.querySelector("#suvichar-topic");
+const suvicharText = document.querySelector("#suvichar-text");
+const suvicharDots = document.querySelector("#suvichar-dots");
+const suvicharPrev = document.querySelector("#suvichar-prev");
+const suvicharNext = document.querySelector("#suvichar-next");
+const suvicharToggle = document.querySelector("#suvichar-toggle");
+const suvicharCopy = document.querySelector("#suvichar-copy");
+const suvicharCounter = document.querySelector("#suvichar-counter");
+
+if (suvicharCard && suvicharText && suvicharDots) {
+  let sIndex = 0;
+  let sTimer = null;
+  let sPaused = false;
+  let sTouchStartX = 0;
+
+  SUVICHAR_LIST.forEach((_, idx) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "suvichar-dot";
+    dot.setAttribute("aria-label", `सुविचार ${idx + 1}`);
+    dot.addEventListener("click", () => {
+      showSuvichar(idx);
+      restartSuvicharTimer();
+    });
+    suvicharDots.appendChild(dot);
+  });
+
+  const sDots = Array.from(suvicharDots.querySelectorAll(".suvichar-dot"));
+
+  function showSuvichar(index) {
+    sIndex = (index + SUVICHAR_LIST.length) % SUVICHAR_LIST.length;
+    const item = SUVICHAR_LIST[sIndex];
+
+    suvicharText.classList.add("is-changing");
+    setTimeout(() => {
+      if (suvicharTopic) suvicharTopic.textContent = item.topic;
+      suvicharText.textContent = item.text;
+      suvicharText.classList.remove("is-changing");
+    }, 150);
+
+    sDots.forEach((dot, i) => dot.classList.toggle("is-active", i === sIndex));
+    if (suvicharCounter) {
+      suvicharCounter.textContent = `${sIndex + 1} / ${SUVICHAR_LIST.length}`;
+    }
+  }
+
+  function startSuvicharTimer() {
+    stopSuvicharTimer();
+    if (sPaused) return;
+    sTimer = setInterval(() => showSuvichar(sIndex + 1), 5000);
+  }
+
+  function stopSuvicharTimer() {
+    if (sTimer) {
+      clearInterval(sTimer);
+      sTimer = null;
+    }
+  }
+
+  function restartSuvicharTimer() {
+    if (!sPaused) startSuvicharTimer();
+  }
+
+  if (suvicharPrev) {
+    suvicharPrev.addEventListener("click", () => {
+      showSuvichar(sIndex - 1);
+      restartSuvicharTimer();
+    });
+  }
+
+  if (suvicharNext) {
+    suvicharNext.addEventListener("click", () => {
+      showSuvichar(sIndex + 1);
+      restartSuvicharTimer();
+    });
+  }
+
+  if (suvicharToggle) {
+    suvicharToggle.addEventListener("click", () => {
+      sPaused = !sPaused;
+      const icon = suvicharToggle.querySelector("i");
+      suvicharToggle.setAttribute("aria-label", sPaused ? "सुविचार सुरू करा" : "सुविचार थांबवा");
+      if (icon) icon.className = sPaused ? "bi bi-play-fill" : "bi bi-pause-fill";
+      if (sPaused) stopSuvicharTimer();
+      else startSuvicharTimer();
+    });
+  }
+
+  if (suvicharCopy) {
+    suvicharCopy.addEventListener("click", async () => {
+      const textToCopy = `${SUVICHAR_LIST[sIndex].text} — अलमपुर ग्रामपंचायत`;
+      const labelSpan = suvicharCopy.querySelector("span");
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        if (labelSpan) {
+          labelSpan.textContent = "कॉपी झाले!";
+          setTimeout(() => {
+            labelSpan.textContent = "कॉपी";
+          }, 1500);
+        }
+      } catch {
+        // Clipboard permission unavailable
+      }
+    });
+  }
+
+  suvicharCard.addEventListener("mouseenter", stopSuvicharTimer);
+  suvicharCard.addEventListener("mouseleave", restartSuvicharTimer);
+
+  suvicharCard.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      showSuvichar(sIndex - 1);
+      restartSuvicharTimer();
+    } else if (event.key === "ArrowRight") {
+      showSuvichar(sIndex + 1);
+      restartSuvicharTimer();
+    }
+  });
+
+  suvicharCard.addEventListener(
+    "touchstart",
+    (event) => {
+      sTouchStartX = event.changedTouches[0].clientX;
+    },
+    { passive: true }
+  );
+
+  suvicharCard.addEventListener(
+    "touchend",
+    (event) => {
+      const diff = event.changedTouches[0].clientX - sTouchStartX;
+      if (Math.abs(diff) > 40) {
+        showSuvichar(diff > 0 ? sIndex - 1 : sIndex + 1);
+        restartSuvicharTimer();
+      }
+    },
+    { passive: true }
+  );
+
+  sDots[0].classList.add("is-active");
+  startSuvicharTimer();
 }

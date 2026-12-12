@@ -67,7 +67,7 @@
           <li><a href="#members" data-i18n="navBody">Body</a></li>
           <li><a href="#profile" data-i18n="navProfile">Profile</a></li>
           <li><a href="#services" data-i18n="navServices">Services</a></li>
-          <li><a href="#works" data-i18n="navWorks">Works &amp; Funds</a></li>
+          <li><a href="#works" data-i18n="navWorks">Works</a></li>
           <li><a href="#contact" data-i18n="navContact">Contact</a></li>
         </ul>
       </nav>
@@ -75,6 +75,44 @@
   </header>
 
   <main id="home">
+    <!-- Marathi Village Suvichar Slider (Before Hero & Image Slider Window) -->
+    <section class="suvichar-band" aria-label="Marathi Village Suvichar Slider">
+      <div class="container">
+        <div class="suvichar-card" id="suvichar-card" tabindex="0">
+          <div class="suvichar-badge">
+            <i class="bi bi-stars" aria-hidden="true"></i>
+            <span>ग्राम सुविचार</span>
+          </div>
+
+          <div class="suvichar-stage" aria-live="polite">
+            <span class="suvichar-topic" id="suvichar-topic">स्वच्छता</span>
+            <p class="suvichar-text" id="suvichar-text">
+              “स्वच्छ गाव, सुंदर गाव — निरोगी आणि समृद्ध अलमपुरचे ध्येय!”
+            </p>
+          </div>
+
+          <div class="suvichar-controls">
+            <div class="suvichar-dots" id="suvichar-dots" role="tablist" aria-label="Choose suvichar"></div>
+            <div class="suvichar-actions">
+              <button type="button" class="suvichar-btn" id="suvichar-prev" aria-label="मागील सुविचार">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="suvichar-btn" id="suvichar-toggle" aria-label="सुविचार थांबवा" title="Pause / Play">
+                <i class="bi bi-pause-fill" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="suvichar-btn" id="suvichar-next" aria-label="पुढील सुविचार">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="suvichar-copy-btn" id="suvichar-copy" aria-label="सुविचार कॉपी करा">
+                <i class="bi bi-clipboard" aria-hidden="true"></i> <span>कॉपी</span>
+              </button>
+              <span class="suvichar-counter" id="suvichar-counter">1 / 6</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero Section with Front-Page Sliding Photo Window -->
     <section class="hero">
       <div class="container hero-grid">
@@ -429,14 +467,14 @@
       </div>
     </section>
 
-    <!-- Development Works, Funds & Official Portals -->
+    <!-- Development Works & Official Portals -->
     <section class="section section-alt" id="works">
       <div class="container">
         <div class="section-heading">
-          <h2 data-i18n="worksHeading">Development Works &amp; Financial Summary</h2>
-          <p data-i18n="worksSub">Key XV Finance Commission works and eGramSwaraj fund summary for Alampur GP.</p>
+          <h2 data-i18n="worksHeading">Development Works</h2>
+          <p data-i18n="worksSub">Key XV Finance Commission works for Alampur Gram Panchayat.</p>
         </div>
-        <div class="about-grid">
+        <div class="works-single">
           <div class="card">
             <h3><i class="bi bi-tools" aria-hidden="true"></i> <span data-i18n="recentWorksTitle">Recent Works (XV Finance Commission)</span></h3>
             <ul class="clean-list" id="works-list">
@@ -447,15 +485,6 @@
               <li data-i18n="work5"><strong>Piped Water Supply &amp; Solar Lights (2024–25):</strong> Est. ₹2,75,000 &amp; ₹77,385</li>
             </ul>
             <ul class="clean-list extra-works-list" id="dynamic-works-list" hidden></ul>
-          </div>
-          <div class="card">
-            <h3><i class="bi bi-currency-rupee" aria-hidden="true"></i> <span data-i18n="fundTitle">Fund Summary (eGramSwaraj)</span></h3>
-            <ul class="clean-list">
-              <li data-i18n="fund1"><strong>FY 2026–2027:</strong> Opening ₹4,91,961 | Expected ₹41,47,300 | Expenditure ₹3,26,779</li>
-              <li data-i18n="fund2"><strong>FY 2025–2026:</strong> Opening ₹27,16,978 | Received ₹24,51,894 | Expenditure ₹64,82,917</li>
-              <li data-i18n="fund3"><strong>FY 2024–2025:</strong> Opening ₹4,58,341 | Received ₹49,59,719 | Expenditure ₹45,49,704</li>
-              <li data-i18n="fund4"><strong>PAI Assessment (2023–24):</strong> Overall Score 54.1 (Grade C)</li>
-            </ul>
           </div>
         </div>
 
