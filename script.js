@@ -16,7 +16,6 @@ const TRANSLATIONS = {
     btnBody: "Panchayat Body",
     btnServices: "Citizen Services",
     btnWhatsapp: "Share on WhatsApp",
-    btnQr: "Portal QR Code",
     slideTagGallery: "Panchayat Gallery",
     slideTagWorkJul30: "Work Progress • 30 Jul 2026",
     slideTagWorkJul24: "Work Progress • 24 Jul 2026",
@@ -147,9 +146,7 @@ const TRANSLATIONS = {
     btnSend: "Send Inquiry",
     footerCopy: "Alampur Gram Panchayat, Taluka Nandura, Dist. Buldhana.",
     footerSource: "Data sourced from Meri Panchayat, eGramSwaraj & Census 2011.",
-    footerAdmin: "Admin",
-    qrTitle: "Scan to Open Alampur GP Portal",
-    qrPrint: "Print QR Code"
+    footerAdmin: "Admin"
   },
   mr: {
     navHome: "मुख्यपृष्ठ",
@@ -167,7 +164,6 @@ const TRANSLATIONS = {
     btnBody: "ग्रामपंचायत पदाधिकारी",
     btnServices: "नागरिक सेवा",
     btnWhatsapp: "WhatsApp वर शेअर करा",
-    btnQr: "पोर्टल QR कोड",
     slideTagGallery: "ग्रामपंचायत दालन",
     slideTagWorkJul30: "काम प्रगती • ३० जुलै २०२६",
     slideTagWorkJul24: "काम प्रगती • २४ जुलै २०२६",
@@ -291,9 +287,7 @@ const TRANSLATIONS = {
     btnSend: "अर्ज पाठवा",
     footerCopy: "अलमपुर ग्रामपंचायत, ता. नांदुरा, जि. बुलढाणा.",
     footerSource: "माहिती स्रोत: Meri Panchayat, eGramSwaraj व जनगणना २०११.",
-    footerAdmin: "अ‍ॅडमिन",
-    qrTitle: "अलमपुर ग्रामपंचायत पोर्टल उघडण्यासाठी स्कॅन करा",
-    qrPrint: "QR कोड प्रिंट करा"
+    footerAdmin: "अ‍ॅडमिन"
   }
 };
 
@@ -622,15 +616,8 @@ document.querySelectorAll(".profile-photo-wrap").forEach((wrap) => {
   });
 });
 
-// WhatsApp Share & QR Code Modal
+// WhatsApp Share
 const whatsappShare = document.querySelector("#whatsapp-share");
-const qrModal = document.querySelector("#qr-modal");
-const qrOpenBtn = document.querySelector("#qr-open-btn");
-const qrCloseBtn = document.querySelector("#qr-close");
-const qrPrintBtn = document.querySelector("#qr-print-btn");
-const qrContainer = document.querySelector("#qr-code-container");
-const qrUrlText = document.querySelector("#qr-url-text");
-
 const portalUrl = window.location.href.split("#")[0];
 
 if (whatsappShare) {
@@ -640,37 +627,57 @@ if (whatsappShare) {
   whatsappShare.href = `https://wa.me/?text=${shareText}`;
 }
 
-if (qrOpenBtn && qrModal) {
-  qrOpenBtn.addEventListener("click", () => {
-    qrModal.hidden = false;
-    if (qrUrlText) qrUrlText.textContent = portalUrl;
-    if (qrContainer && window.qrcode && !qrContainer.dataset.rendered) {
-      const qr = window.qrcode(0, "M");
-      qr.addData(portalUrl);
-      qr.make();
-      qrContainer.innerHTML = qr.createSvgTag({ scalable: true, margin: 2 });
-      qrContainer.dataset.rendered = "true";
+// Sticky Header Scroll Shadow + Active Navigation Scroll-Spy
+const siteHeader = document.querySelector(".site-header");
+const navLinks = Array.from(document.querySelectorAll('.main-nav a[href^="#"]'));
+const trackedSections = navLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+function updateScrollNavigation() {
+  if (siteHeader) {
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+  }
+  const scrollPos = window.scrollY + 130;
+  let activeId = "#home";
+  trackedSections.forEach((sec) => {
+    if (sec.offsetTop <= scrollPos) {
+      activeId = `#${sec.id}`;
     }
-    if (qrCloseBtn) qrCloseBtn.focus();
   });
-
-  if (qrCloseBtn) {
-    qrCloseBtn.addEventListener("click", () => {
-      qrModal.hidden = true;
-    });
-  }
-
-  qrModal.addEventListener("click", (event) => {
-    if (event.target === qrModal) qrModal.hidden = true;
+  navLinks.forEach((link) => {
+    link.classList.toggle("is-active", link.getAttribute("href") === activeId);
   });
+}
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !qrModal.hidden) qrModal.hidden = true;
-  });
+window.addEventListener("scroll", updateScrollNavigation, { passive: true });
+updateScrollNavigation();
 
-  if (qrPrintBtn) {
-    qrPrintBtn.addEventListener("click", () => window.print());
-  }
+// Smooth Scroll-Reveal Animations for Cards & Headings (Desktop + Mobile)
+const revealTargets = document.querySelectorAll(
+  ".section-heading, .stat-box, .profile-card, .card, .service-card, .crop-card, .map-card, .contact-form, .portal-pill"
+);
+
+revealTargets.forEach((el, idx) => {
+  el.classList.add("reveal-item");
+  el.style.transitionDelay = `${(idx % 4) * 55}ms`;
+});
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+  );
+  revealTargets.forEach((el) => revealObserver.observe(el));
+} else {
+  revealTargets.forEach((el) => el.classList.add("is-visible"));
 }
 
 // Escape HTML helper for dynamic notices/works
