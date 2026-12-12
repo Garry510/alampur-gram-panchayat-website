@@ -26,6 +26,14 @@ const DEFAULT_SUVICHAR = [
   { id: "sv6", text: "“ग्रामस्वराज्य हाच समृद्ध देशाचा पाया — पारदर्शक कारभार, सर्वांचा विकास.”", sort_order: 6 }
 ];
 
+const DEFAULT_WORKS = [
+  { id: "w1", title: "Construction of Roads", financial_year: "2025–26", scheme: "XV Finance Commission", estimated_cost: "Est. ₹90,000 | Exp. ₹80,969 & Est. ₹1,00,000 | Exp. ₹1,00,000" },
+  { id: "w2", title: "Drainage Construction", financial_year: "2025–26", scheme: "XV Finance Commission", estimated_cost: "Est. ₹4,00,000 | Exp. ₹3,94,724" },
+  { id: "w3", title: "Electric Connection", financial_year: "2025–26", scheme: "XV Finance Commission", estimated_cost: "Est. ₹3,03,855 | Exp. ₹3,01,313" },
+  { id: "w4", title: "Store Room in GP Bhawan", financial_year: "2024–25", scheme: "XV Finance Commission", estimated_cost: "Est. ₹3,64,626 | Exp. ₹3,60,444" },
+  { id: "w5", title: "Piped Water Supply & Solar Lights", financial_year: "2024–25", scheme: "XV Finance Commission", estimated_cost: "Est. ₹2,75,000 & ₹77,385" }
+];
+
 const modeBanner = document.querySelector("#mode-banner");
 const loginSection = document.querySelector("#login-section");
 const dashboardSection = document.querySelector("#dashboard-section");
@@ -49,6 +57,7 @@ const isLiveSupabase = Boolean(supabaseClient);
 
 let cachedSlides = [];
 let cachedSuvichar = [];
+let cachedWorks = [];
 
 function readLocal(key) {
   try {
@@ -96,13 +105,26 @@ function ensureLocalDefaults() {
   if (isLiveSupabase) return;
   if (!readLocal(LOCAL_KEYS.slides)) writeLocal(LOCAL_KEYS.slides, DEFAULT_SLIDES);
   if (!readLocal(LOCAL_KEYS.suvichar)) writeLocal(LOCAL_KEYS.suvichar, DEFAULT_SUVICHAR);
+  if (!readLocal(LOCAL_KEYS.works)) writeLocal(LOCAL_KEYS.works, DEFAULT_WORKS);
 }
 
 async function seedSupabaseDefaults(table, defaults) {
-  if (!isLiveSupabase) return;
-  await supabaseClient.from(table).delete().neq("id", "00000000-0000-0000-0000-000000000000");
+  if (!isLiveSupabase) return { error: null };
+  const delRes = await supabaseClient
+    .from(table)
+    .delete()
+    .neq("id", "00000000-0000-0000-0000-000000000000");
+  if (delRes.error) return delRes;
   const rows = defaults.map(({ id, ...rest }) => rest);
-  await supabaseClient.from(table).insert(rows);
+  return await supabaseClient.from(table).insert(rows);
+}
+
+function renderSupabaseError(container, tableName, error) {
+  const hint = String(error.message || "").toLowerCase().includes("does not exist") ||
+    String(error.message || "").toLowerCase().includes("schema cache")
+    ? `Table <code>${escapeHtml(tableName)}</code> not found in Supabase. Please run the latest <code>supabase-setup.sql</code> in Supabase SQL Editor.`
+    : escapeHtml(error.message);
+  container.innerHTML = `<p class="admin-empty" style="color:#b91c1c;">Error loading <code>${escapeHtml(tableName)}</code>: ${hint}</p>`;
 }
 
 async function loadSlides() {
@@ -112,14 +134,26 @@ async function loadSlides() {
       .from("slider_photos")
       .select("*")
       .order("sort_order", { ascending: true });
-    if (!error && data) items = data;
+    if (error) {
+      renderSupabaseError(slidesList, "slider_photos", error);
+      return;
+    }
+    items = data || [];
+    if (!items.length && !localStorage.getItem("alampur_seeded_slides")) {
+      const seedRes = await seedSupabaseDefaults("slider_photos", DEFAULT_SLIDES);
+      if (!seedRes.error) {
+        localStorage.setItem("alampur_seeded_slides", "1");
+        const reread = await supabaseClient.from("slider_photos").select("*").order("sort_order", { ascending: true });
+        items = reread.data || [];
+      }
+    }
   } else {
     items = readLocal(LOCAL_KEYS.slides) || [];
   }
   cachedSlides = items;
 
   if (!items.length) {
-    slidesList.innerHTML = `<p class="admin-empty">No slides saved in Supabase yet. Click "Reset Defaults" to load the 8 Alampur photos, or add a slide above.</p>`;
+    slidesList.innerHTML = `<p class="admin-empty">No slides saved yet. Click "Reset Defaults" to load the 8 Alampur photos, or add a slide above.</p>`;
     return;
   }
 
@@ -155,7 +189,19 @@ async function loadSuvichar() {
       .from("suvichar_items")
       .select("*")
       .order("sort_order", { ascending: true });
-    if (!error && data) items = data;
+    if (error) {
+      renderSupabaseError(suvicharList, "suvichar_items", error);
+      return;
+    }
+    items = data || [];
+    if (!items.length && !localStorage.getItem("alampur_seeded_suvichar")) {
+      const seedRes = await seedSupabaseDefaults("suvichar_items", DEFAULT_SUVICHAR);
+      if (!seedRes.error) {
+        localStorage.setItem("alampur_seeded_suvichar", "1");
+        const reread = await supabaseClient.from("suvichar_items").select("*").order("sort_order", { ascending: true });
+        items = reread.data || [];
+      }
+    }
   } else {
     items = readLocal(LOCAL_KEYS.suvichar) || [];
   }
@@ -228,13 +274,26 @@ async function loadWorks() {
       .from("works")
       .select("*")
       .order("created_at", { ascending: false });
-    if (!error && data) items = data;
+    if (error) {
+      renderSupabaseError(worksList, "works", error);
+      return;
+    }
+    items = data || [];
+    if (!items.length && !localStorage.getItem("alampur_seeded_works")) {
+      const seedRes = await seedSupabaseDefaults("works", DEFAULT_WORKS);
+      if (!seedRes.error) {
+        localStorage.setItem("alampur_seeded_works", "1");
+        const reread = await supabaseClient.from("works").select("*").order("created_at", { ascending: false });
+        items = reread.data || [];
+      }
+    }
   } else {
     items = readLocal(LOCAL_KEYS.works) || [];
   }
+  cachedWorks = items;
 
   if (!items.length) {
-    worksList.innerHTML = `<p class="admin-empty">No extra works added yet (default XV Finance Commission highlights still show on the homepage).</p>`;
+    worksList.innerHTML = `<p class="admin-empty">No works saved yet. Click "Reset Defaults" to load the default XV Finance Commission works.</p>`;
     return;
   }
 
@@ -247,9 +306,14 @@ async function loadWorks() {
           <span class="tag">${escapeHtml(item.scheme)}</span>
           <p>${escapeHtml(item.estimated_cost)}</p>
         </div>
-        <button type="button" class="admin-delete-btn" data-type="work" data-id="${escapeHtml(item.id)}">
-          <i class="bi bi-trash" aria-hidden="true"></i> Delete
-        </button>
+        <div class="admin-item-actions">
+          <button type="button" class="admin-edit-btn" data-edit-type="work" data-id="${escapeHtml(item.id)}">
+            <i class="bi bi-pencil" aria-hidden="true"></i> Edit
+          </button>
+          <button type="button" class="admin-delete-btn" data-type="work" data-id="${escapeHtml(item.id)}">
+            <i class="bi bi-trash" aria-hidden="true"></i> Delete
+          </button>
+        </div>
       </div>`
     )
     .join("");
@@ -492,9 +556,22 @@ if (noticeForm) {
   });
 }
 
+const workCancelBtn = document.querySelector("#work-cancel-btn");
+function resetWorkForm() {
+  workForm.reset();
+  document.querySelector("#work-edit-id").value = "";
+  document.querySelector("#work-year").value = "2026-27";
+  document.querySelector("#work-scheme").value = "XV Finance Commission";
+  document.querySelector("#work-submit-btn").textContent = "Save Work";
+  if (workCancelBtn) workCancelBtn.hidden = true;
+}
+
+if (workCancelBtn) workCancelBtn.addEventListener("click", resetWorkForm);
+
 if (workForm) {
   workForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const editId = document.querySelector("#work-edit-id").value;
     const payload = {
       title: document.querySelector("#work-title").value.trim(),
       financial_year: document.querySelector("#work-year").value.trim(),
@@ -503,20 +580,39 @@ if (workForm) {
     };
 
     if (isLiveSupabase) {
-      await supabaseClient.from("works").insert([payload]);
+      if (editId) {
+        await supabaseClient.from("works").update(payload).eq("id", editId);
+      } else {
+        await supabaseClient.from("works").insert([payload]);
+      }
     } else {
       const items = readLocal(LOCAL_KEYS.works) || [];
-      items.unshift({ id: String(Date.now()), ...payload });
-      writeLocal(LOCAL_KEYS.works, items);
+      if (editId) {
+        writeLocal(
+          LOCAL_KEYS.works,
+          items.map((x) => (String(x.id) === String(editId) ? { ...x, ...payload } : x))
+        );
+      } else {
+        items.unshift({ id: String(Date.now()), ...payload });
+        writeLocal(LOCAL_KEYS.works, items);
+      }
     }
-    workForm.reset();
-    document.querySelector("#work-year").value = "2026-27";
-    document.querySelector("#work-scheme").value = "XV Finance Commission";
+    resetWorkForm();
     loadWorks();
   });
 }
 
 // Reset Defaults Buttons
+const resetWorksBtn = document.querySelector("#reset-works-btn");
+if (resetWorksBtn) {
+  resetWorksBtn.addEventListener("click", async () => {
+    if (isLiveSupabase) await seedSupabaseDefaults("works", DEFAULT_WORKS);
+    else writeLocal(LOCAL_KEYS.works, DEFAULT_WORKS);
+    resetWorkForm();
+    loadWorks();
+  });
+}
+
 const resetSlidesBtn = document.querySelector("#reset-slides-btn");
 if (resetSlidesBtn) {
   resetSlidesBtn.addEventListener("click", async () => {
@@ -562,6 +658,17 @@ document.addEventListener("click", async (event) => {
       document.querySelector("#suvichar-submit-btn").textContent = "Update Suvichar";
       if (suvicharCancelBtn) suvicharCancelBtn.hidden = false;
       suvicharForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (type === "work") {
+      const found = cachedWorks.find((x) => String(x.id) === String(id));
+      if (!found) return;
+      document.querySelector("#work-edit-id").value = found.id;
+      document.querySelector("#work-title").value = found.title || "";
+      document.querySelector("#work-year").value = found.financial_year || "";
+      document.querySelector("#work-scheme").value = found.scheme || "";
+      document.querySelector("#work-cost").value = found.estimated_cost || "";
+      document.querySelector("#work-submit-btn").textContent = "Update Work";
+      if (workCancelBtn) workCancelBtn.hidden = false;
+      workForm.scrollIntoView({ behavior: "smooth", block: "center" });
     }
     return;
   }

@@ -762,9 +762,9 @@ async function loadDynamicPortalData() {
     noticesSection.hidden = false;
   }
 
-  const dynamicWorksList = document.querySelector("#dynamic-works-list");
-  if (dynamicWorksList && works.length > 0) {
-    dynamicWorksList.innerHTML = works
+  const worksList = document.querySelector("#works-list");
+  if (worksList && works.length > 0) {
+    worksList.innerHTML = works
       .map(
         (w) => `
         <li>
@@ -773,7 +773,6 @@ async function loadDynamicPortalData() {
         </li>`
       )
       .join("");
-    dynamicWorksList.hidden = false;
   }
 }
 

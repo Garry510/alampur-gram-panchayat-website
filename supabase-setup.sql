@@ -1,4 +1,4 @@
--- Run this once in your Supabase Dashboard -> SQL Editor
+-- Run this in your Supabase Dashboard -> SQL Editor (safe to re-run anytime)
 -- Sets up Notices, Works, Inquiries, Slider Photos, and Suvichar for Alampur GP
 
 create table if not exists public.notices (
@@ -54,53 +54,65 @@ alter table public.slider_photos enable row level security;
 alter table public.suvichar_items enable row level security;
 
 -- Public read access
+drop policy if exists "Public can view notices" on public.notices;
 create policy "Public can view notices"
   on public.notices for select using (true);
 
+drop policy if exists "Public can view works" on public.works;
 create policy "Public can view works"
   on public.works for select using (true);
 
+drop policy if exists "Public can view slider_photos" on public.slider_photos;
 create policy "Public can view slider_photos"
   on public.slider_photos for select using (true);
 
+drop policy if exists "Public can view suvichar_items" on public.suvichar_items;
 create policy "Public can view suvichar_items"
   on public.suvichar_items for select using (true);
 
 -- Public can submit citizen inquiries
+drop policy if exists "Public can submit inquiries" on public.inquiries;
 create policy "Public can submit inquiries"
   on public.inquiries for insert
   with check (status = 'Pending');
 
 -- Authenticated Admin users
+drop policy if exists "Admin manages notices" on public.notices;
 create policy "Admin manages notices"
   on public.notices for all
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
+drop policy if exists "Admin manages works" on public.works;
 create policy "Admin manages works"
   on public.works for all
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
+drop policy if exists "Admin manages slider_photos" on public.slider_photos;
 create policy "Admin manages slider_photos"
   on public.slider_photos for all
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
+drop policy if exists "Admin manages suvichar_items" on public.suvichar_items;
 create policy "Admin manages suvichar_items"
   on public.suvichar_items for all
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
+drop policy if exists "Admin views inquiries" on public.inquiries;
 create policy "Admin views inquiries"
   on public.inquiries for select
   using (auth.role() = 'authenticated');
 
+drop policy if exists "Admin updates inquiries" on public.inquiries;
 create policy "Admin updates inquiries"
   on public.inquiries for update
   using (auth.role() = 'authenticated')
   with check (auth.role() = 'authenticated');
 
+drop policy if exists "Admin deletes inquiries" on public.inquiries;
 create policy "Admin deletes inquiries"
   on public.inquiries for delete
   using (auth.role() = 'authenticated');

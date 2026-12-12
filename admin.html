@@ -88,8 +88,13 @@
           </section>
 
           <section class="card">
-            <h3><i class="bi bi-tools" aria-hidden="true"></i> Add Development Work</h3>
+            <div class="admin-card-top">
+              <h3><i class="bi bi-tools" aria-hidden="true"></i> Development Works</h3>
+              <button type="button" class="admin-reset-btn" id="reset-works-btn">Reset Defaults</button>
+            </div>
             <form class="contact-form admin-plain-form" id="work-form">
+              <input type="hidden" id="work-edit-id" value="" />
+
               <label for="work-title">Work Name</label>
               <input type="text" id="work-title" required placeholder="e.g., CC Road Repair Ward 2" />
 
@@ -102,7 +107,10 @@
               <label for="work-cost">Estimated / Expenditure</label>
               <input type="text" id="work-cost" required placeholder="e.g., Est. ₹1,50,000 | Exp. ₹1,42,000" />
 
-              <button type="submit" class="btn btn-primary">Save Work</button>
+              <div class="admin-form-actions">
+                <button type="submit" class="btn btn-primary" id="work-submit-btn">Save Work</button>
+                <button type="button" class="admin-cancel-btn" id="work-cancel-btn" hidden>Cancel Edit</button>
+              </div>
             </form>
           </section>
         </div>
@@ -173,7 +181,7 @@
         </section>
 
         <section class="card admin-list-card">
-          <h3><i class="bi bi-hammer" aria-hidden="true"></i> Added Development Works</h3>
+          <h3><i class="bi bi-hammer" aria-hidden="true"></i> Current Development Works</h3>
           <div id="admin-works-list" class="admin-items"></div>
         </section>
 
