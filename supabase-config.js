@@ -1,0 +1,35 @@
+// Optional Backend Configuration for Alampur Gram Panchayat Portal
+// 1) For Admin Dashboard + Live Notices/Works + Saved Citizen Inquiries:
+//    Create a free project at https://supabase.com, run supabase-setup.sql,
+//    and paste your Project URL and Anon Public Key below.
+// 2) Optionally, for email-only inquiry notifications without Supabase:
+//    Get a free access key at https://web3forms.com and paste it below.
+
+window.ALAMPUR_CONFIG = {
+  SUPABASE_URL: "",
+  SUPABASE_ANON_KEY: "",
+  WEB3FORMS_ACCESS_KEY: ""
+};
+
+window.isSupabaseConfigured = function () {
+  const cfg = window.ALAMPUR_CONFIG || {};
+  return Boolean(
+    cfg.SUPABASE_URL &&
+      cfg.SUPABASE_URL.startsWith("https://") &&
+      cfg.SUPABASE_ANON_KEY &&
+      cfg.SUPABASE_ANON_KEY.length > 20
+  );
+};
+
+window.getSupabaseClient = function () {
+  if (!window.isSupabaseConfigured() || !window.supabase) {
+    return null;
+  }
+  if (!window._alampurSupabaseClient) {
+    window._alampurSupabaseClient = window.supabase.createClient(
+      window.ALAMPUR_CONFIG.SUPABASE_URL,
+      window.ALAMPUR_CONFIG.SUPABASE_ANON_KEY
+    );
+  }
+  return window._alampurSupabaseClient;
+};

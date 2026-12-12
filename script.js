@@ -1,3 +1,335 @@
+// Bilingual translations (English & Marathi)
+const TRANSLATIONS = {
+  en: {
+    navHome: "Home",
+    navBody: "Body",
+    navProfile: "Profile",
+    navServices: "Services",
+    navWorks: "Works & Funds",
+    navContact: "Contact",
+    heroBadge: "Nandura Taluka • Buldhana District",
+    heroTitle: "Alampur (अलमपुर) Gram Panchayat Portal",
+    heroDesc:
+      "Official citizen information portal for Alampur Gram Panchayat (PIN 443404). Explore elected representatives, village demographics, citizen services, and public development works funded under eGramSwaraj & XV Finance Commission.",
+    btnBody: "Panchayat Body",
+    btnServices: "Citizen Services",
+    btnWhatsapp: "Share on WhatsApp",
+    btnQr: "Portal QR Code",
+    slideTagGallery: "Panchayat Gallery",
+    slideTagWorkJul30: "Work Progress • 30 Jul 2026",
+    slideTagWorkJul24: "Work Progress • 24 Jul 2026",
+    slideTagWorkMar27: "Work Progress • 27 Mar 2026",
+    slide1Title: "Gram Panchayat Alampur — Front Elevation",
+    slide2Title: "Gram Panchayat Alampur — Left Elevation",
+    slide3Title: "Gram Panchayat Alampur — Right Elevation",
+    slide4Title: "Road & Infrastructure Work (XV Finance Commission)",
+    slide5Title: "Ground Verification — Alampur Development Work",
+    slide6Title: "Village Electrical & School Infrastructure Work",
+    slide7Title: "Water Supply & Civic Amenity Work",
+    slide8Title: "Completed Public Asset Work — Alampur",
+    noticesHeading: "Public Notices & Gram Sabha",
+    noticesTag: "Live Updates",
+    statPopLabel: "Population (Census 2011)",
+    statPopSub: "Male: 1,715 | Female: 1,595",
+    statHouseLabel: "Households",
+    statHouseSub: "Census 2011 Count",
+    statAreaLabel: "Geographical Area",
+    statAreaSub: "Approx. 5.13 sq. km",
+    statLitLabel: "Literacy Rate",
+    statLitSub: "Male: 91.56% | Female: 81.62%",
+    bodyHeading: "Panchayat Body & Officials",
+    bodySub:
+      "Elected representatives (Term: 01 Dec 2022 – 30 Nov 2027) and administrative officers from Meri Panchayat.",
+    m1Name: "Nandatai Jagannath Thombe",
+    m1Role: "Sarpanch (सरपंच)",
+    m2Name: "Krushnkanth Rambhau Shushir",
+    m2Role: "Up-Sarpanch (उप सरपंच)",
+    m3Name: "Dyneshwari Shivshankar Dhole",
+    m4Name: "Ramesh Namdev Hatalkar",
+    m5Name: "Indrayani Shrikrushna Kalmeg",
+    memberRole: "Gram Panchayat Member",
+    memberMeta: "ग्रामपंचायत सदस्य • 2022 – 2027",
+    termFull: "01 Dec 2022 – 30 Nov 2027",
+    s1Name: "Pradip Madhukar Jadhao",
+    s1Role: "Gram Sevak / Secretary",
+    s1Meta: "Administrative Officer • Alampur GP",
+    prashasakLabel: "Office of Prashasak:",
+    prashasakName: "Pradip Vishnu Rathod",
+    profileHeading: "Village Profile & Facilities",
+    profileSub: "Administrative details and community infrastructure recorded for Alampur.",
+    govHeading: "Administrative Hierarchy",
+    gov1: "<strong>Gram Panchayat:</strong> Alampur (GP Code: 173113 | LGD: 528501)",
+    gov2: "<strong>Panchayat Samiti (Taluka):</strong> Nandura (Code: 4706, ~10 km)",
+    gov3: "<strong>Zilla Parishad (District):</strong> Buldhana (Code: 430, ~67 km)",
+    gov4: "<strong>State &amp; PIN:</strong> Maharashtra – 443404",
+    facHeading: "Schools & Village Facilities",
+    fac1: "<strong>Education:</strong> 3 Anganwadi Centers, 1 Pre-Primary, 1 Primary, 1 Secondary &amp; 1 Higher Secondary School",
+    fac2: "<strong>Community &amp; Banking:</strong> 1 Rural Library, 1 Bank / Cooperative Bank",
+    fac3: "<strong>Self-Help &amp; Water:</strong> 22 Self-Help Groups (SHGs), 2 Drinking Water Sources",
+    fac4: "<strong>Literate Residents (Census 2011):</strong> 2,536 (1,377 Male | 1,159 Female)",
+    servicesHeading: "Citizen Services & Required Documents",
+    servicesSub:
+      'Tap "Documents Needed" on any service to see what to bring to the Gram Panchayat Karyalaya.',
+    docsBtn: "Documents Needed",
+    svc1Title: "Birth & Death Certificate",
+    svc1Desc:
+      "Registration and issuance of official birth and death records at the Gram Panchayat office.",
+    svc1Doc1: "Hospital Discharge / Medical Slip (Form 1 or Form 2)",
+    svc1Doc2: "Parents' / Informant's Aadhaar Card",
+    svc1Doc3: "Ration Card or Address Proof of Alampur",
+    svc2Title: "Residence & Namuna 8",
+    svc2Desc:
+      "Residence verification and house assessment extracts required for official applications.",
+    svc2Doc1: "Aadhaar Card & Ration Card copy",
+    svc2Doc2: "Latest House Tax Receipt (Namuna 8 reference)",
+    svc2Doc3: "Electricity Bill or Property Record (if applicable)",
+    svc3Title: "House & Water Tax",
+    svc3Desc:
+      "Annual property and water tax payments, receipts, and drinking water connection requests.",
+    svc3Doc1: "Previous Year Tax Receipt / Property Number",
+    svc3Doc2: "Owner's Aadhaar Card",
+    svc3Doc3: "Written Application for new water tap connection",
+    svc4Title: "MGNREGA Job Card",
+    svc4Desc:
+      "Rural employment guarantee card assistance and local public work registration.",
+    svc4Doc1: "Aadhaar Card of adult household members",
+    svc4Doc2: "Bank Passbook copy (DBT-linked account)",
+    svc4Doc3: "2 Passport-size Photos & Ration Card copy",
+    svc5Title: "Streetlight & Sanitation",
+    svc5Desc:
+      "Report non-working streetlights, drainage blockages, or cleanliness requests.",
+    svc5Doc1: "Ward Number & Landmark / Pole Location",
+    svc5Doc2: "Applicant Name & Mobile Number (optional)",
+    svc5Doc3: "Submit via Inquiry Form below or at GP Office",
+    svc6Title: "Citizen Grievances",
+    svc6Desc:
+      "Submit local requests or suggestions directly to the Gram Panchayat office.",
+    svc6Doc1: "Written Application or Online Inquiry Form",
+    svc6Doc2: "Supporting Photo or Document (if any)",
+    svc6Doc3: "Full Name & Ward Number",
+    worksHeading: "Development Works & Financial Summary",
+    worksSub:
+      "Key XV Finance Commission works and eGramSwaraj fund summary for Alampur GP.",
+    recentWorksTitle: "Recent Works (XV Finance Commission)",
+    work1:
+      "<strong>Construction of Roads (2025–26):</strong> Est. ₹90,000 | Exp. ₹80,969 &amp; Est. ₹1,00,000 | Exp. ₹1,00,000",
+    work2: "<strong>Drainage Construction (2025–26):</strong> Est. ₹4,00,000 | Exp. ₹3,94,724",
+    work3: "<strong>Electric Connection (2025–26):</strong> Est. ₹3,03,855 | Exp. ₹3,01,313",
+    work4: "<strong>Store Room in GP Bhawan (2024–25):</strong> Est. ₹3,64,626 | Exp. ₹3,60,444",
+    work5: "<strong>Piped Water Supply &amp; Solar Lights (2024–25):</strong> Est. ₹2,75,000 &amp; ₹77,385",
+    fundTitle: "Fund Summary (eGramSwaraj)",
+    fund1:
+      "<strong>FY 2026–2027:</strong> Opening ₹4,91,961 | Expected ₹41,47,300 | Expenditure ₹3,26,779",
+    fund2:
+      "<strong>FY 2025–2026:</strong> Opening ₹27,16,978 | Received ₹24,51,894 | Expenditure ₹64,82,917",
+    fund3:
+      "<strong>FY 2024–2025:</strong> Opening ₹4,58,341 | Received ₹49,59,719 | Expenditure ₹45,49,704",
+    fund4: "<strong>PAI Assessment (2023–24):</strong> Overall Score 54.1 (Grade C)",
+    contactHeading: "Panchayat Office Location",
+    contactSub:
+      "Reach out to the Gram Panchayat Karyalaya for local records and citizen assistance.",
+    addrOffice:
+      "<strong>Office:</strong> ALAMPUR GRAMPANCHAYAT OFFICE (VCXP+54Q), Alampur, Taluka Nandura, Dist. Buldhana, Maharashtra – 443404",
+    addrTaluka: "<strong>Taluka Block:</strong> Panchayat Samiti Nandura (~10 km)",
+    addrDistrict: "<strong>District HQ:</strong> Zilla Parishad Buldhana (~67 km)",
+    mapTitle: "Map View — Alampur GP Office",
+    openMaps: "Open in Maps",
+    formTitle: "Submit a Citizen Inquiry",
+    labelName: "Full Name",
+    labelWard: "Ward Number",
+    labelMsg: "Message / Request",
+    btnSend: "Send Inquiry",
+    footerCopy: "Alampur Gram Panchayat, Taluka Nandura, Dist. Buldhana.",
+    footerSource: "Data sourced from Meri Panchayat, eGramSwaraj & Census 2011.",
+    footerAdmin: "Admin",
+    footerLocation: "Taluka: Nandura, District: Buldhana, Maharashtra",
+    qrTitle: "Scan to Open Alampur GP Portal",
+    qrPrint: "Print QR Code"
+  },
+  mr: {
+    navHome: "मुख्यपृष्ठ",
+    navBody: "पदाधिकारी",
+    navProfile: "गाव माहिती",
+    navServices: "नागरिक सेवा",
+    navWorks: "कामे व निधी",
+    navContact: "संपर्क",
+    heroBadge: "नांदुरा तालुका • बुलढाणा जिल्हा",
+    heroTitle: "अलमपुर ग्रामपंचायत नागरिक पोर्टल",
+    heroDesc:
+      "अलमपुर ग्रामपंचायत (पिन ४४३४०४) चे अधिकृत माहिती पोर्टल. ग्रामपंचायत पदाधिकारी, जनगणना माहिती, नागरिक सेवा, कागदपत्रांची यादी आणि १५ वा वित्त आयोग विकासकामे येथे पहा.",
+    btnBody: "ग्रामपंचायत पदाधिकारी",
+    btnServices: "नागरिक सेवा",
+    btnWhatsapp: "WhatsApp वर शेअर करा",
+    btnQr: "पोर्टल QR कोड",
+    slideTagGallery: "ग्रामपंचायत दालन",
+    slideTagWorkJul30: "काम प्रगती • ३० जुलै २०२६",
+    slideTagWorkJul24: "काम प्रगती • २४ जुलै २०२६",
+    slideTagWorkMar27: "काम प्रगती • २७ मार्च २०२६",
+    slide1Title: "ग्रामपंचायत अलमपुर — समोरील दर्शनी भाग",
+    slide2Title: "ग्रामपंचायत अलमपुर — डावी बाजू",
+    slide3Title: "ग्रामपंचायत अलमपुर — उजवी बाजू",
+    slide4Title: "रस्ता व पायाभूत सुविधा काम (१५ वा वित्त आयोग)",
+    slide5Title: "प्रत्यक्ष पाहणी — अलमपुर विकासकाम",
+    slide6Title: "गाव विद्युत व शाळा पायाभूत काम",
+    slide7Title: "पाणीपुरवठा व नागरी सुविधा काम",
+    slide8Title: "पूर्ण झालेले सार्वजनिक काम — अलमपुर",
+    noticesHeading: "जाहीर सूचना व ग्रामसभा",
+    noticesTag: "ताज्या सूचना",
+    statPopLabel: "एकूण लोकसंख्या (जनगणना २०११)",
+    statPopSub: "पुरुष: १,७१५ | महिला: १,५९५",
+    statHouseLabel: "एकूण कुटुंबे",
+    statHouseSub: "जनगणना २०११ नोंद",
+    statAreaLabel: "भौगोलिक क्षेत्रफळ",
+    statAreaSub: "अंदाजे ५.१३ चौ. किमी",
+    statLitLabel: "साक्षरता दर",
+    statLitSub: "पुरुष: ९१.५६% | महिला: ८१.६२%",
+    bodyHeading: "ग्रामपंचायत पदाधिकारी व अधिकारी",
+    bodySub:
+      "निवडून आलेले लोकप्रतिनिधी (कालावधी: ०१ डिसेंबर २०२२ – ३० नोव्हेंबर २०२७) आणि प्रशासकीय अधिकारी.",
+    m1Name: "नंदाताई जगन्नाथ थोंबे",
+    m1Role: "सरपंच",
+    m2Name: "कृष्णकांत रामभाऊ सुशीर",
+    m2Role: "उप सरपंच",
+    m3Name: "ज्ञानेश्वरी शिवशंकर ढोले",
+    m4Name: "रमेश नामदेव हाताळकर",
+    m5Name: "इंद्रायणी श्रीकृष्ण काळमेघ",
+    memberRole: "ग्रामपंचायत सदस्य",
+    memberMeta: "कालावधी • २०२२ – २०२७",
+    termFull: "०१ डिसेंबर २०२२ – ३० नोव्हेंबर २०२७",
+    s1Name: "प्रदीप मधुकर जाधव",
+    s1Role: "ग्रामसेवक / सचिव",
+    s1Meta: "प्रशासकीय अधिकारी • अलमपुर ग्रामपंचायत",
+    prashasakLabel: "प्रशासक कार्यालय:",
+    prashasakName: "प्रदीप विष्णू राठोड",
+    profileHeading: "गावाची माहिती व सुविधा",
+    profileSub: "अलमपुर ग्रामपंचायतीची प्रशासकीय रचना आणि उपलब्ध सुविधा.",
+    govHeading: "प्रशासकीय रचना",
+    gov1: "<strong>ग्रामपंचायत:</strong> अलमपुर (GP कोड: 173113 | LGD: 528501)",
+    gov2: "<strong>पंचायत समिती (तालुका):</strong> नांदुरा (कोड: 4706, ~१० किमी)",
+    gov3: "<strong>जिल्हा परिषद (जिल्हा):</strong> बुलढाणा (कोड: 430, ~६७ किमी)",
+    gov4: "<strong>राज्य व पिन कोड:</strong> महाराष्ट्र – ४४३४०४",
+    facHeading: "शाळा व गावातील सुविधा",
+    fac1: "<strong>शिक्षण:</strong> ३ अंगणवाडी केंद्रे, १ पूर्व-प्राथमिक, १ प्राथमिक, १ माध्यमिक व १ उच्च माध्यमिक शाळा",
+    fac2: "<strong>सामुदायिक व बँकिंग:</strong> १ ग्रामीण ग्रंथालय, १ बँक / सहकारी बँक",
+    fac3: "<strong>बचत गट व पाणी:</strong> २२ महिला बचत गट (SHGs), २ पिण्याच्या पाण्याचे स्रोत",
+    fac4: "<strong>साक्षर लोकसंख्या (२०११):</strong> २,५३६ (पुरुष: १,३७७ | महिला: १,१५९)",
+    servicesHeading: "नागरिक सेवा व आवश्यक कागदपत्रे",
+    servicesSub:
+      'ग्रामपंचायत कार्यालयात कोणती कागदपत्रे सोबत आणावीत हे पाहण्यासाठी "आवश्यक कागदपत्रे" वर क्लिक करा.',
+    docsBtn: "आवश्यक कागदपत्रे",
+    svc1Title: "जन्म व मृत्यू दाखला",
+    svc1Desc: "ग्रामपंचायत कार्यालयातून अधिकृत जन्म आणि मृत्यू नोंदणी व दाखला वितरण.",
+    svc1Doc1: "रुग्णालयाचा डिस्चार्ज / वैद्यकीय दाखला (नमुना १ किंवा २)",
+    svc1Doc2: "आई-वडिलांचे / माहिती देणाऱ्याचे आधार कार्ड",
+    svc1Doc3: "रेशन कार्ड किंवा अलमपुर रहिवासी पुरावा",
+    svc2Title: "रहिवासी व नमुना ८ उतारा",
+    svc2Desc: "शासकीय कामांसाठी आवश्यक रहिवासी दाखला व घरपट्टी उतारा.",
+    svc2Doc1: "आधार कार्ड व रेशन कार्ड प्रत",
+    svc2Doc2: "मागील घरपट्टी पावती (नमुना ८ संदर्भ)",
+    svc2Doc3: "वीज बिल किंवा मालमत्ता कागदपत्र (लागू असल्यास)",
+    svc3Title: "घरपट्टी व पाणीपट्टी",
+    svc3Desc: "वार्षिक घरपट्टी व पाणीपट्टी भरणा, पावती आणि नवीन नळ जोडणी अर्ज.",
+    svc3Doc1: "मागील वर्षाची कर पावती / मालमत्ता क्रमांक",
+    svc3Doc2: "मालकाचे आधार कार्ड",
+    svc3Doc3: "नवीन नळ जोडणीसाठी लेखी अर्ज",
+    svc4Title: "मनरेगा जॉब कार्ड",
+    svc4Desc: "ग्रामीण रोजगार हमी योजनेसाठी जॉब कार्ड नोंदणी व काम मागणी सहाय्य.",
+    svc4Doc1: "कुटुंबातील प्रौढ सदस्यांचे आधार कार्ड",
+    svc4Doc2: "बँक पासबुक प्रत (DBT संलग्न खाते)",
+    svc4Doc3: "२ पासपोर्ट फोटो व रेशन कार्ड प्रत",
+    svc5Title: "पथदिवे व स्वच्छता",
+    svc5Desc: "बंद पडलेले पथदिवे, गटार स्वच्छता किंवा कचरा संकलन तक्रार नोंदवा.",
+    svc5Doc1: "वॉर्ड क्रमांक व खांबाचे / जागेचे ठिकाण",
+    svc5Doc2: "अर्जदाराचे नाव व मोबाईल क्रमांक (ऐच्छिक)",
+    svc5Doc3: "खालील फॉर्मद्वारे किंवा ग्रामपंचायत कार्यालयात द्यावे",
+    svc6Title: "नागरिक तक्रार निवारण",
+    svc6Desc: "गावातील समस्या, मागण्या किंवा सूचना थेट ग्रामपंचायतीकडे नोंदवा.",
+    svc6Doc1: "लेखी अर्ज किंवा ऑनलाइन तक्रार फॉर्म",
+    svc6Doc2: "संबंधित फोटो किंवा कागदपत्र (असल्यास)",
+    svc6Doc3: "पूर्ण नाव व वॉर्ड क्रमांक",
+    worksHeading: "विकासकामे व आर्थिक तपशील",
+    worksSub: "अलमपुर ग्रामपंचायतीची १५ वा वित्त आयोग कामे आणि eGramSwaraj निधी माहिती.",
+    recentWorksTitle: "प्रमुख विकासकामे (१५ वा वित्त आयोग)",
+    work1:
+      "<strong>रस्ते बांधकाम (२०२५–२६):</strong> अंदाज ₹९०,००० | खर्च ₹८०,९६९ व अंदाज ₹१,००,००० | खर्च ₹१,००,०००",
+    work2: "<strong>नाली बांधकाम (२०२५–२६):</strong> अंदाज ₹४,००,००० | खर्च ₹३,९४,७२४",
+    work3: "<strong>विद्युत जोडणी (२०२५–२६):</strong> अंदाज ₹३,०३,८५५ | खर्च ₹३,०१,३१३",
+    work4: "<strong>ग्रामपंचायत भवन स्टोअर रूम (२०२४–२५):</strong> अंदाज ₹३,६४,६२६ | खर्च ₹३,६०,४४४",
+    work5: "<strong>नळ पाणीपुरवठा व सोलर लाईट (२०२४–२५):</strong> अंदाज ₹२,७५,००० व ₹७७,३८५",
+    fundTitle: "निधी सारांश (eGramSwaraj)",
+    fund1: "<strong>सन २०२६–२०२७:</strong> शिल्लक ₹४,९१,९६१ | अपेक्षित ₹४१,४७,३०० | खर्च ₹३,२६,७७९",
+    fund2: "<strong>सन २०२५–२०२६:</strong> शिल्लक ₹२७,१६,९७८ | प्राप्त ₹२४,५१,८९४ | खर्च ₹६४,८२,९१७",
+    fund3: "<strong>सन २०२४–२०२५:</strong> शिल्लक ₹४,५८,३४१ | प्राप्त ₹४९,५९,७१९ | खर्च ₹४५,४९,७०४",
+    fund4: "<strong>PAI मूल्यांकन (२०२३–२४):</strong> एकूण गुण ५४.१ (श्रेणी C)",
+    contactHeading: "ग्रामपंचायत कार्यालय ठिकाण",
+    contactSub: "कागदपत्रे व मदतीसाठी अलमपुर ग्रामपंचायत कार्यालयाशी संपर्क साधा.",
+    addrOffice:
+      "<strong>कार्यालय:</strong> अलमपुर ग्रामपंचायत कार्यालय (VCXP+54Q), अलमपुर, ता. नांदुरा, जि. बुलढाणा, महाराष्ट्र – ४४३४०४",
+    addrTaluka: "<strong>तालुका:</strong> पंचायत समिती नांदुरा (~१० किमी)",
+    addrDistrict: "<strong>जिल्हा मुख्यालय:</strong> जिल्हा परिषद बुलढाणा (~६७ किमी)",
+    mapTitle: "नकाशा — अलमपुर ग्रामपंचायत कार्यालय",
+    openMaps: "Google Maps मध्ये उघडा",
+    formTitle: "नागरिक अर्ज / तक्रार नोंदवा",
+    labelName: "पूर्ण नाव",
+    labelWard: "वॉर्ड क्रमांक",
+    labelMsg: "संदेश / तक्रार",
+    btnSend: "अर्ज पाठवा",
+    footerCopy: "अलमपुर ग्रामपंचायत, ता. नांदुरा, जि. बुलढाणा.",
+    footerSource: "माहिती स्रोत: Meri Panchayat, eGramSwaraj व जनगणना २०११.",
+    footerAdmin: "अ‍ॅडमिन",
+    footerLocation: "तालुका: नांदुरा, जिल्हा: बुलढाणा, महाराष्ट्र",
+    qrTitle: "अलमपुर ग्रामपंचायत पोर्टल उघडण्यासाठी स्कॅन करा",
+    qrPrint: "QR कोड प्रिंट करा"
+  }
+};
+
+// Language Toggle
+const langToggleBtn = document.querySelector("#lang-toggle");
+const langLabel = document.querySelector("#lang-label");
+let currentLang = localStorage.getItem("alampur_lang") || "en";
+
+function applyLanguage(lang) {
+  currentLang = TRANSLATIONS[lang] ? lang : "en";
+  localStorage.setItem("alampur_lang", currentLang);
+  document.documentElement.lang = currentLang;
+
+  const dict = TRANSLATIONS[currentLang];
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) {
+      el.innerHTML = dict[key];
+    }
+  });
+
+  if (langLabel) {
+    langLabel.textContent = currentLang === "en" ? "मराठी" : "English";
+  }
+
+  // Update form placeholders cleanly
+  const nameInput = document.querySelector("#name");
+  const wardInput = document.querySelector("#ward");
+  const msgInput = document.querySelector("#message");
+  if (nameInput && wardInput && msgInput) {
+    if (currentLang === "mr") {
+      nameInput.placeholder = "तुमचे पूर्ण नाव लिहा";
+      wardInput.placeholder = "उदा. वॉर्ड ०१";
+      msgInput.placeholder = "तुमची विनंती किंवा सूचना येथे लिहा...";
+    } else {
+      nameInput.placeholder = "Enter your full name";
+      wardInput.placeholder = "e.g., Ward 01";
+      msgInput.placeholder = "Write your request or suggestion...";
+    }
+  }
+}
+
+if (langToggleBtn) {
+  langToggleBtn.addEventListener("click", () => {
+    applyLanguage(currentLang === "en" ? "mr" : "en");
+  });
+}
+
+applyLanguage(currentLang);
+
 // Mobile navigation toggle
 const navToggle = document.querySelector(".nav-toggle");
 const primaryNav = document.querySelector("#primary-nav");
@@ -14,8 +346,7 @@ if (navToggle && primaryNav) {
   };
 
   navToggle.addEventListener("click", () => {
-    const isOpen = !primaryNav.classList.contains("is-open");
-    setMenuOpen(isOpen);
+    setMenuOpen(!primaryNav.classList.contains("is-open"));
   });
 
   primaryNav.querySelectorAll("a").forEach((link) => {
@@ -29,6 +360,17 @@ if (navToggle && primaryNav) {
     }
   });
 }
+
+// Documents Needed Checklist toggles inside Citizen Services
+document.querySelectorAll(".doc-toggle").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const list = btn.nextElementSibling;
+    if (!list) return;
+    const isExpanded = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!isExpanded));
+    list.hidden = isExpanded;
+  });
+});
 
 // Front-page photo sliding window + interactive lightbox
 const sliderTrack = document.querySelector("#photo-slider-track");
@@ -55,7 +397,6 @@ if (sliderTrack && dotsContainer) {
   let isPaused = false;
   let touchStartX = 0;
 
-  // Build indicator dots
   slides.forEach((_, idx) => {
     const dot = document.createElement("button");
     dot.type = "button";
@@ -74,7 +415,6 @@ if (sliderTrack && dotsContainer) {
     if (!progressBar) return;
     progressBar.classList.remove("is-animating");
     if (isPaused) return;
-    // Force reflow so the CSS progress bar restarts smoothly from 0%
     void progressBar.offsetWidth;
     progressBar.classList.add("is-animating");
   }
@@ -124,9 +464,7 @@ if (sliderTrack && dotsContainer) {
   }
 
   function restartAutoSlide() {
-    if (!isPaused) {
-      startAutoSlide();
-    }
+    if (!isPaused) startAutoSlide();
   }
 
   function updateToggleButton() {
@@ -170,11 +508,8 @@ if (sliderTrack && dotsContainer) {
     toggleBtn.addEventListener("click", () => {
       isPaused = !isPaused;
       updateToggleButton();
-      if (isPaused) {
-        stopAutoSlide();
-      } else {
-        startAutoSlide();
-      }
+      if (isPaused) stopAutoSlide();
+      else startAutoSlide();
     });
   }
 
@@ -185,9 +520,7 @@ if (sliderTrack && dotsContainer) {
   if (sliderCard) {
     sliderCard.addEventListener("mouseenter", stopAutoSlide);
     sliderCard.addEventListener("mouseleave", () => {
-      if (!lightbox || lightbox.hidden) {
-        restartAutoSlide();
-      }
+      if (!lightbox || lightbox.hidden) restartAutoSlide();
     });
 
     sliderCard.addEventListener("keydown", (event) => {
@@ -221,7 +554,6 @@ if (sliderTrack && dotsContainer) {
     );
   }
 
-  // Click any slide photo to view in lightbox
   slides.forEach((slide, idx) => {
     slide.addEventListener("click", () => {
       goToSlide(idx);
@@ -230,29 +562,17 @@ if (sliderTrack && dotsContainer) {
 
     const img = slide.querySelector("img");
     if (img) {
-      img.addEventListener("error", () => {
-        slide.classList.add("is-fallback");
-      });
+      img.addEventListener("error", () => slide.classList.add("is-fallback"));
     }
   });
 
-  if (lightboxClose) {
-    lightboxClose.addEventListener("click", closeLightbox);
-  }
-
-  if (lightboxPrev) {
-    lightboxPrev.addEventListener("click", () => goToSlide(currentIndex - 1));
-  }
-
-  if (lightboxNext) {
-    lightboxNext.addEventListener("click", () => goToSlide(currentIndex + 1));
-  }
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener("click", () => goToSlide(currentIndex - 1));
+  if (lightboxNext) lightboxNext.addEventListener("click", () => goToSlide(currentIndex + 1));
 
   if (lightbox) {
     lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) {
-        closeLightbox();
-      }
+      if (event.target === lightbox) closeLightbox();
     });
   }
 
@@ -280,23 +600,183 @@ document.querySelectorAll(".profile-photo-wrap").forEach((wrap) => {
   });
 });
 
-// Citizen inquiry form handler (ready to connect to Supabase/API later)
+// WhatsApp Share & QR Code Modal
+const whatsappShare = document.querySelector("#whatsapp-share");
+const qrModal = document.querySelector("#qr-modal");
+const qrOpenBtn = document.querySelector("#qr-open-btn");
+const qrCloseBtn = document.querySelector("#qr-close");
+const qrPrintBtn = document.querySelector("#qr-print-btn");
+const qrContainer = document.querySelector("#qr-code-container");
+const qrUrlText = document.querySelector("#qr-url-text");
+
+const portalUrl = window.location.href.split("#")[0];
+
+if (whatsappShare) {
+  const shareText = encodeURIComponent(
+    `Alampur Gram Panchayat Portal (Taluka Nandura, Dist. Buldhana): ${portalUrl}`
+  );
+  whatsappShare.href = `https://wa.me/?text=${shareText}`;
+}
+
+if (qrOpenBtn && qrModal) {
+  qrOpenBtn.addEventListener("click", () => {
+    qrModal.hidden = false;
+    if (qrUrlText) qrUrlText.textContent = portalUrl;
+    if (qrContainer && window.qrcode && !qrContainer.dataset.rendered) {
+      const qr = window.qrcode(0, "M");
+      qr.addData(portalUrl);
+      qr.make();
+      qrContainer.innerHTML = qr.createSvgTag({ scalable: true, margin: 2 });
+      qrContainer.dataset.rendered = "true";
+    }
+    if (qrCloseBtn) qrCloseBtn.focus();
+  });
+
+  if (qrCloseBtn) {
+    qrCloseBtn.addEventListener("click", () => {
+      qrModal.hidden = true;
+    });
+  }
+
+  qrModal.addEventListener("click", (event) => {
+    if (event.target === qrModal) qrModal.hidden = true;
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !qrModal.hidden) qrModal.hidden = true;
+  });
+
+  if (qrPrintBtn) {
+    qrPrintBtn.addEventListener("click", () => window.print());
+  }
+}
+
+// Escape HTML helper for dynamic notices/works
+function escapeText(value) {
+  const div = document.createElement("div");
+  div.textContent = value || "";
+  return div.innerHTML;
+}
+
+// Load Admin-published Notices & Works (Supabase if configured, otherwise Demo Mode localStorage)
+async function loadDynamicPortalData() {
+  const supabaseClient = window.getSupabaseClient ? window.getSupabaseClient() : null;
+  let notices = [];
+  let works = [];
+
+  if (supabaseClient) {
+    const [noticesRes, worksRes] = await Promise.all([
+      supabaseClient.from("notices").select("*").order("notice_date", { ascending: false }).limit(5),
+      supabaseClient.from("works").select("*").order("created_at", { ascending: false }).limit(10)
+    ]);
+    if (!noticesRes.error && noticesRes.data) notices = noticesRes.data;
+    if (!worksRes.error && worksRes.data) works = worksRes.data;
+  } else {
+    try {
+      notices = JSON.parse(localStorage.getItem("alampur_notices") || "[]");
+      works = JSON.parse(localStorage.getItem("alampur_works") || "[]");
+    } catch {
+      notices = [];
+      works = [];
+    }
+  }
+
+  const noticesSection = document.querySelector("#live-notices-section");
+  const noticesList = document.querySelector("#public-notices-list");
+  if (noticesSection && noticesList && notices.length > 0) {
+    noticesList.innerHTML = notices
+      .map(
+        (n) => `
+        <div class="live-notice-item">
+          <strong>${escapeText(n.title)}</strong>
+          <span class="tag">${escapeText(n.category)} • ${escapeText(n.notice_date)}</span>
+          <p>${escapeText(n.details)}</p>
+        </div>`
+      )
+      .join("");
+    noticesSection.hidden = false;
+  }
+
+  const dynamicWorksList = document.querySelector("#dynamic-works-list");
+  if (dynamicWorksList && works.length > 0) {
+    dynamicWorksList.innerHTML = works
+      .map(
+        (w) => `
+        <li>
+          <strong>${escapeText(w.title)} (${escapeText(w.financial_year)}):</strong>
+          ${escapeText(w.scheme)} — ${escapeText(w.estimated_cost)}
+        </li>`
+      )
+      .join("");
+    dynamicWorksList.hidden = false;
+  }
+}
+
+loadDynamicPortalData();
+
+// Citizen inquiry form handler (Supabase -> Web3Forms -> Local Storage fallback)
 const inquiryForm = document.querySelector("#inquiry-form");
 const formFeedback = document.querySelector("#form-feedback");
 
 if (inquiryForm && formFeedback) {
-  inquiryForm.addEventListener("submit", (event) => {
+  inquiryForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const name = inquiryForm.querySelector("#name").value.trim();
     const ward = inquiryForm.querySelector("#ward").value.trim();
     const message = inquiryForm.querySelector("#message").value.trim();
+    if (!name || !ward || !message) return;
 
-    if (!name || !ward || !message) {
-      return;
+    const supabaseClient = window.getSupabaseClient ? window.getSupabaseClient() : null;
+    const cfg = window.ALAMPUR_CONFIG || {};
+    let savedMode = "local";
+
+    try {
+      if (supabaseClient) {
+        const { error } = await supabaseClient
+          .from("inquiries")
+          .insert([{ name, ward, message, status: "Pending" }]);
+        if (!error) savedMode = "supabase";
+      } else if (cfg.WEB3FORMS_ACCESS_KEY) {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: cfg.WEB3FORMS_ACCESS_KEY,
+            subject: `Alampur GP Inquiry - ${name} (${ward})`,
+            name,
+            ward,
+            message
+          })
+        });
+        if (res.ok) savedMode = "web3forms";
+      }
+    } catch {
+      savedMode = "local";
     }
 
-    formFeedback.textContent = `Thank you, ${name} (${ward}). Your inquiry has been recorded locally. Connect a backend or Supabase later to save submissions online.`;
+    if (savedMode === "local") {
+      try {
+        const existing = JSON.parse(localStorage.getItem("alampur_inquiries") || "[]");
+        existing.unshift({ id: String(Date.now()), name, ward, message, status: "Pending" });
+        localStorage.setItem("alampur_inquiries", JSON.stringify(existing));
+      } catch {
+        // Ignore storage quota issues
+      }
+    }
+
+    if (currentLang === "mr") {
+      formFeedback.textContent =
+        savedMode === "local"
+          ? `धन्यवाद, ${name} (${ward}). तुमचा अर्ज स्थानिक पातळीवर नोंदवला आहे (Admin डेमोमध्ये पाहता येईल).`
+          : `धन्यवाद, ${name} (${ward}). तुमचा अर्ज यशस्वीरित्या पाठवला गेला आहे.`;
+    } else {
+      formFeedback.textContent =
+        savedMode === "local"
+          ? `Thank you, ${name} (${ward}). Inquiry saved locally (visible in Admin Demo Mode). Add Supabase or Web3Forms keys in supabase-config.js to receive submissions online.`
+          : `Thank you, ${name} (${ward}). Your inquiry has been submitted successfully.`;
+    }
+
     formFeedback.hidden = false;
     inquiryForm.reset();
   });

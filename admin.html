@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Alampur Gram Panchayat</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <div class="top-strip" aria-hidden="true">
+    <span class="strip-saffron"></span>
+    <span class="strip-white"></span>
+    <span class="strip-green"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44" role="img" aria-label="Panchayat Emblem">
+            <circle cx="32" cy="32" r="30" fill="#f4f7f2" stroke="#1b5e20" stroke-width="2.5" />
+            <path d="M32 14 L46 26 H18 Z" fill="#e65100" />
+            <rect x="21" y="26" width="22" height="18" fill="#ffffff" stroke="#1b5e20" stroke-width="2" />
+            <rect x="29" y="33" width="6" height="11" fill="#1b5e20" />
+            <path d="M14 48 Q32 42 50 48" fill="none" stroke="#1b5e20" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h1>अलमपुर ग्रामपंचायत — Admin</h1>
+          <p class="subtitle">Manage Notices, Works &amp; Citizen Inquiries</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="index.html" class="lang-btn"><i class="bi bi-arrow-left" aria-hidden="true"></i> Public Portal</a>
+        <button type="button" class="lang-btn" id="admin-logout-btn" hidden>
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="admin-banner" id="mode-banner"></div>
+
+      <!-- Login Card (Shown when Supabase is configured and user is signed out) -->
+      <section class="card admin-login-card" id="login-section" hidden>
+        <h2><i class="bi bi-shield-lock" aria-hidden="true"></i> Admin Sign In</h2>
+        <p class="admin-subtext">Sign in with your Supabase Admin email and password.</p>
+        <form class="contact-form admin-plain-form" id="login-form">
+          <label for="admin-email">Email Address</label>
+          <input type="email" id="admin-email" required placeholder="admin@example.com" />
+
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" required placeholder="Enter password" />
+
+          <button type="submit" class="btn btn-primary">Sign In</button>
+          <p class="form-feedback" id="login-feedback" hidden></p>
+        </form>
+      </section>
+
+      <!-- Dashboard Workspace -->
+      <div id="dashboard-section" hidden>
+        <div class="about-grid admin-grid">
+          <!-- Add Public Notice -->
+          <section class="card">
+            <h3><i class="bi bi-megaphone-fill" aria-hidden="true"></i> Post Public Notice / Gram Sabha</h3>
+            <form class="contact-form admin-plain-form" id="notice-form">
+              <label for="notice-title">Notice Title</label>
+              <input type="text" id="notice-title" required placeholder="e.g., Gram Sabha Meeting" />
+
+              <label for="notice-category">Category</label>
+              <select id="notice-category">
+                <option value="Gram Sabha">Gram Sabha</option>
+                <option value="Tax &amp; Water">Tax &amp; Water</option>
+                <option value="Health &amp; Camp">Health &amp; Camp</option>
+                <option value="General Notice">General Notice</option>
+              </select>
+
+              <label for="notice-date">Date</label>
+              <input type="date" id="notice-date" required />
+
+              <label for="notice-details">Details</label>
+              <textarea id="notice-details" rows="3" required placeholder="Venue, time, and details..."></textarea>
+
+              <button type="submit" class="btn btn-primary">Publish Notice</button>
+            </form>
+          </section>
+
+          <!-- Add Development Work -->
+          <section class="card">
+            <h3><i class="bi bi-tools" aria-hidden="true"></i> Add Development Work</h3>
+            <form class="contact-form admin-plain-form" id="work-form">
+              <label for="work-title">Work Name</label>
+              <input type="text" id="work-title" required placeholder="e.g., CC Road Repair Ward 2" />
+
+              <label for="work-year">Financial Year</label>
+              <input type="text" id="work-year" required value="2026-27" />
+
+              <label for="work-scheme">Scheme</label>
+              <input type="text" id="work-scheme" required value="XV Finance Commission" />
+
+              <label for="work-cost">Estimated / Expenditure</label>
+              <input type="text" id="work-cost" required placeholder="e.g., Est. ₹1,50,000 | Exp. ₹1,42,000" />
+
+              <button type="submit" class="btn btn-primary">Save Work</button>
+            </form>
+          </section>
+        </div>
+
+        <!-- Existing Notices -->
+        <section class="card admin-list-card">
+          <h3><i class="bi bi-card-list" aria-hidden="true"></i> Published Notices</h3>
+          <div id="admin-notices-list" class="admin-items"></div>
+        </section>
+
+        <!-- Existing Works -->
+        <section class="card admin-list-card">
+          <h3><i class="bi bi-hammer" aria-hidden="true"></i> Added Development Works</h3>
+          <div id="admin-works-list" class="admin-items"></div>
+        </section>
+
+        <!-- Citizen Inquiries -->
+        <section class="card admin-list-card">
+          <h3><i class="bi bi-inbox-fill" aria-hidden="true"></i> Citizen Inquiries &amp; Grievances</h3>
+          <div id="admin-inquiries-list" class="admin-items"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
