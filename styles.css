@@ -110,6 +110,14 @@ section[id] {
   flex-shrink: 0;
 }
 
+.emblem img {
+  height: 54px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
 .brand h1 {
   font-size: clamp(1.06rem, 2.5vw, 1.35rem);
   color: var(--primary);
@@ -1739,9 +1747,10 @@ section[id] {
     align-items: center;
   }
 
-  .emblem svg {
-    width: 40px;
-    height: 40px;
+  .emblem svg,
+  .emblem img {
+    height: 42px;
+    width: auto;
   }
 
   .hero-actions {

@@ -149,7 +149,6 @@ const TRANSLATIONS = {
     footerCopy: "Alampur Gram Panchayat, Taluka Nandura, Dist. Buldhana.",
     footerSource: "Data sourced from Meri Panchayat, eGramSwaraj & Census 2011.",
     footerAdmin: "Admin",
-    footerLocation: "Taluka: Nandura, District: Buldhana, Maharashtra",
     qrTitle: "Scan to Open Alampur GP Portal",
     qrPrint: "Print QR Code"
   },
@@ -295,7 +294,6 @@ const TRANSLATIONS = {
     footerCopy: "अलमपुर ग्रामपंचायत, ता. नांदुरा, जि. बुलढाणा.",
     footerSource: "माहिती स्रोत: Meri Panchayat, eGramSwaraj व जनगणना २०११.",
     footerAdmin: "अ‍ॅडमिन",
-    footerLocation: "तालुका: नांदुरा, जिल्हा: बुलढाणा, महाराष्ट्र",
     qrTitle: "अलमपुर ग्रामपंचायत पोर्टल उघडण्यासाठी स्कॅन करा",
     qrPrint: "QR कोड प्रिंट करा"
   }
