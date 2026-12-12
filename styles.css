@@ -260,7 +260,7 @@ section[id] {
 .suvichar-track {
   display: flex;
   width: max-content;
-  animation: suvicharLeftToRight 36s linear infinite;
+  animation: suvicharRightToLeft 36s linear infinite;
 }
 
 .suvichar-card:hover .suvichar-track,
@@ -288,12 +288,12 @@ section[id] {
   font-weight: 700;
 }
 
-@keyframes suvicharLeftToRight {
+@keyframes suvicharRightToLeft {
   from {
-    transform: translateX(-50%);
+    transform: translateX(0%);
   }
   to {
-    transform: translateX(0%);
+    transform: translateX(-50%);
   }
 }
 
