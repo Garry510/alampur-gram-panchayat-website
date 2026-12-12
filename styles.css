@@ -257,32 +257,35 @@ section[id] {
   color: #ffffff;
 }
 
-/* Minimal Left-to-Right Marathi Suvichar Slider */
+/* Minimal Right-to-Left Marathi Suvichar Flowing Strip */
 .suvichar-band {
-  background: linear-gradient(90deg, #fff8ef 0%, #f3f9f3 100%);
+  background-color: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 0.6rem 0;
+  padding: 0.65rem 0;
 }
 
 .suvichar-card {
-  background-color: var(--surface);
-  border: 1px solid #e6d4bc;
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 0.55rem 0.9rem;
-  box-shadow: var(--shadow);
+  background: linear-gradient(90deg, #e8f5e9 0%, #fff8ef 50%, #e8f5e9 100%);
+  border: 1px solid #cce3cc;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
   cursor: pointer;
   user-select: none;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
 }
 
 .suvichar-card:hover,
 .suvichar-card.is-paused {
-  box-shadow: 0 6px 18px rgba(230, 81, 0, 0.14);
+  box-shadow: 0 4px 14px rgba(27, 94, 32, 0.12);
   border-color: var(--accent);
+}
+
+.suvichar-card:active {
+  transform: scale(0.995);
 }
 
 .suvichar-card:focus-visible {
@@ -294,12 +297,13 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.28rem 0.7rem;
+  padding: 0.24rem 0.68rem;
   border-radius: 999px;
-  background-color: var(--accent-light);
+  background-color: var(--surface);
+  border: 1px solid #f0d2b0;
   color: var(--accent);
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -308,14 +312,14 @@ section[id] {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
 }
 
 .suvichar-track {
   display: flex;
   width: max-content;
-  animation: suvicharRightToLeft 36s linear infinite;
+  animation: suvicharRightToLeft 30s linear infinite;
 }
 
 .suvichar-card:hover .suvichar-track,
@@ -327,19 +331,19 @@ section[id] {
 .suvichar-group {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  padding-right: 1.5rem;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 .suvichar-item {
   white-space: nowrap;
-  font-size: clamp(0.92rem, 1.7vw, 1.02rem);
+  font-size: clamp(0.86rem, 1.6vw, 0.96rem);
   font-weight: 600;
-  color: var(--text);
+  color: var(--primary-dark);
 }
 
 .suvichar-sep {
-  color: var(--accent);
+  color: var(--primary);
   font-weight: 700;
 }
 
