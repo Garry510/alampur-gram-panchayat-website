@@ -1,0 +1,65 @@
+{
+  "id": "/admin.html",
+  "name": "Alampur GP Admin",
+  "short_name": "GP Admin",
+  "description": "Mobile admin console for Alampur Gram Panchayat to manage notices, works, slider photos, Suvichar, and citizen inquiries.",
+  "start_url": "/admin.html?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f8f5",
+  "theme_color": "#1b5e20",
+  "categories": ["government", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "images/admin-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/admin-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "images/admin-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/admin-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Post Notice",
+      "short_name": "Notice",
+      "url": "/admin.html#admin-sec-notices",
+      "icons": [{ "src": "images/admin-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Add Work",
+      "short_name": "Works",
+      "url": "/admin.html#admin-sec-works",
+      "icons": [{ "src": "images/admin-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Slider Photos",
+      "short_name": "Photos",
+      "url": "/admin.html#admin-sec-slides",
+      "icons": [{ "src": "images/admin-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Citizen Inquiries",
+      "short_name": "Inquiries",
+      "url": "/admin.html#admin-sec-inquiries",
+      "icons": [{ "src": "images/admin-icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

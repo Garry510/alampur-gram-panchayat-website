@@ -2,16 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Admin Dashboard | Alampur Gram Panchayat</title>
-  <link rel="icon" type="image/jpeg" href="images/Logo_Panchayat.jpg" />
+  <meta name="theme-color" content="#1b5e20" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="GP Admin" />
+  <link rel="manifest" href="admin-manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="images/admin-icon-192.png" />
+  <link rel="apple-touch-icon" href="images/admin-icon-192.png" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js" defer></script>
   <script src="admin.js" defer></script>
 </head>
-<body>
+<body class="admin-app-body">
   <div class="top-strip" aria-hidden="true">
     <span class="strip-saffron"></span>
     <span class="strip-white"></span>
@@ -31,9 +38,15 @@
       </div>
 
       <div class="header-actions">
-        <a href="index.html" class="lang-btn"><i class="bi bi-arrow-left" aria-hidden="true"></i> Public Portal</a>
+        <button type="button" class="lang-btn admin-install-chip" id="pwa-install-btn" hidden>
+          <i class="bi bi-phone-fill" aria-hidden="true"></i> <span>Install App</span>
+        </button>
+        <button type="button" class="lang-btn" id="admin-refresh-btn" title="Refresh data" hidden>
+          <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> <span class="hide-on-xs">Refresh</span>
+        </button>
+        <a href="index.html" class="lang-btn"><i class="bi bi-arrow-left" aria-hidden="true"></i> <span class="hide-on-xs">Public Portal</span></a>
         <button type="button" class="lang-btn" id="admin-logout-btn" hidden>
-          <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign Out
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i> <span class="hide-on-xs">Sign Out</span>
         </button>
       </div>
     </div>
@@ -42,6 +55,25 @@
   <main class="section">
     <div class="container">
       <div class="admin-banner" id="mode-banner"></div>
+
+      <!-- Android App Install Card (Hidden once running as installed standalone app) -->
+      <div class="admin-install-banner" id="pwa-install-banner" hidden>
+        <div class="admin-install-info">
+          <img src="images/admin-icon-192.png" alt="" class="admin-install-icon" />
+          <div>
+            <strong>Install Alampur GP Admin App</strong>
+            <p id="pwa-install-hint">Add this Admin dashboard to your Android home screen for one-tap full-screen access.</p>
+          </div>
+        </div>
+        <div class="admin-install-actions">
+          <button type="button" class="btn btn-primary admin-install-action-btn" id="pwa-banner-install-btn" hidden>
+            <i class="bi bi-download" aria-hidden="true"></i> Install Now
+          </button>
+          <button type="button" class="admin-install-close" id="pwa-banner-dismiss" aria-label="Dismiss install tip">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
 
       <!-- Login Card (Shown when Supabase is configured and user is signed out) -->
       <section class="card admin-login-card" id="login-section" hidden>
@@ -61,9 +93,33 @@
 
       <!-- Dashboard Workspace -->
       <div id="dashboard-section" hidden>
+        <!-- Quick Overview Strip -->
+        <div class="admin-summary-strip" aria-label="Quick counts">
+          <a href="#admin-sec-notices" class="admin-stat-pill">
+            <i class="bi bi-megaphone-fill" aria-hidden="true"></i>
+            <span>Notices: <strong id="count-notices">0</strong></span>
+          </a>
+          <a href="#admin-sec-works" class="admin-stat-pill">
+            <i class="bi bi-tools" aria-hidden="true"></i>
+            <span>Works: <strong id="count-works">0</strong></span>
+          </a>
+          <a href="#admin-sec-slides" class="admin-stat-pill">
+            <i class="bi bi-images" aria-hidden="true"></i>
+            <span>Photos: <strong id="count-slides">0</strong></span>
+          </a>
+          <a href="#admin-sec-suvichar" class="admin-stat-pill">
+            <i class="bi bi-stars" aria-hidden="true"></i>
+            <span>Suvichar: <strong id="count-suvichar">0</strong></span>
+          </a>
+          <a href="#admin-sec-inquiries" class="admin-stat-pill admin-stat-alert">
+            <i class="bi bi-inbox-fill" aria-hidden="true"></i>
+            <span>Pending: <strong id="count-inquiries">0</strong></span>
+          </a>
+        </div>
+
         <!-- Row 1: Notices & Works -->
         <div class="about-grid admin-grid">
-          <section class="card">
+          <section class="card" id="admin-sec-notices">
             <h3><i class="bi bi-megaphone-fill" aria-hidden="true"></i> Post Public Notice / Gram Sabha</h3>
             <form class="contact-form admin-plain-form" id="notice-form">
               <label for="notice-title">Notice Title</label>
@@ -87,7 +143,7 @@
             </form>
           </section>
 
-          <section class="card">
+          <section class="card" id="admin-sec-works">
             <div class="admin-card-top">
               <h3><i class="bi bi-tools" aria-hidden="true"></i> Development Works</h3>
               <button type="button" class="admin-reset-btn" id="reset-works-btn">Reset Defaults</button>
@@ -117,7 +173,7 @@
 
         <!-- Row 2: Slider Photos + Suvichar -->
         <div class="about-grid admin-grid">
-          <section class="card">
+          <section class="card" id="admin-sec-slides">
             <div class="admin-card-top">
               <h3><i class="bi bi-images" aria-hidden="true"></i> Slider Photos &amp; Text</h3>
               <button type="button" class="admin-reset-btn" id="reset-slides-btn">Reset Defaults</button>
@@ -145,7 +201,7 @@
             </form>
           </section>
 
-          <section class="card">
+          <section class="card" id="admin-sec-suvichar">
             <div class="admin-card-top">
               <h3><i class="bi bi-stars" aria-hidden="true"></i> ग्राम सुविचार (Marathi Slogans)</h3>
               <button type="button" class="admin-reset-btn" id="reset-suvichar-btn">Reset Defaults</button>
@@ -185,12 +241,42 @@
           <div id="admin-works-list" class="admin-items"></div>
         </section>
 
-        <section class="card admin-list-card">
+        <section class="card admin-list-card" id="admin-sec-inquiries">
           <h3><i class="bi bi-inbox-fill" aria-hidden="true"></i> Citizen Inquiries &amp; Grievances</h3>
           <div id="admin-inquiries-list" class="admin-items"></div>
         </section>
       </div>
     </div>
   </main>
+
+  <!-- Mobile App Bottom Navigation Bar -->
+  <nav class="admin-mobile-nav" id="admin-mobile-nav" aria-label="Mobile Admin Tabs" hidden>
+    <a href="#admin-sec-notices" class="admin-mobile-tab is-active" data-target="admin-sec-notices">
+      <i class="bi bi-megaphone-fill" aria-hidden="true"></i>
+      <span>Notices</span>
+    </a>
+    <a href="#admin-sec-works" class="admin-mobile-tab" data-target="admin-sec-works">
+      <i class="bi bi-tools" aria-hidden="true"></i>
+      <span>Works</span>
+    </a>
+    <a href="#admin-sec-slides" class="admin-mobile-tab" data-target="admin-sec-slides">
+      <i class="bi bi-images" aria-hidden="true"></i>
+      <span>Photos</span>
+    </a>
+    <a href="#admin-sec-suvichar" class="admin-mobile-tab" data-target="admin-sec-suvichar">
+      <i class="bi bi-stars" aria-hidden="true"></i>
+      <span>Suvichar</span>
+    </a>
+    <a href="#admin-sec-inquiries" class="admin-mobile-tab" data-target="admin-sec-inquiries">
+      <span class="admin-tab-icon-wrap">
+        <i class="bi bi-inbox-fill" aria-hidden="true"></i>
+        <span class="admin-tab-badge" id="mobile-pending-badge" hidden>0</span>
+      </span>
+      <span>Inquiries</span>
+    </a>
+  </nav>
+
+  <!-- Action Toast -->
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

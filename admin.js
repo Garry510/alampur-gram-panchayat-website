@@ -52,6 +52,37 @@ const inquiriesList = document.querySelector("#admin-inquiries-list");
 const slidesList = document.querySelector("#admin-slides-list");
 const suvicharList = document.querySelector("#admin-suvichar-list");
 
+const mobileNav = document.querySelector("#admin-mobile-nav");
+const refreshBtn = document.querySelector("#admin-refresh-btn");
+const pwaInstallBtn = document.querySelector("#pwa-install-btn");
+const pwaInstallBanner = document.querySelector("#pwa-install-banner");
+const pwaBannerInstallBtn = document.querySelector("#pwa-banner-install-btn");
+const pwaBannerDismissBtn = document.querySelector("#pwa-banner-dismiss");
+const pwaInstallHint = document.querySelector("#pwa-install-hint");
+const adminToastEl = document.querySelector("#admin-toast");
+
+let deferredInstallPrompt = null;
+let toastTimer = null;
+
+function showAdminToast(message) {
+  if (!adminToastEl) return;
+  adminToastEl.textContent = message;
+  adminToastEl.hidden = false;
+  adminToastEl.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    adminToastEl.classList.remove("is-visible");
+    setTimeout(() => {
+      adminToastEl.hidden = true;
+    }, 220);
+  }, 2600);
+}
+
+function updateCountBadge(selector, value) {
+  const el = document.querySelector(selector);
+  if (el) el.textContent = String(value);
+}
+
 const supabaseClient = window.getSupabaseClient ? window.getSupabaseClient() : null;
 const isLiveSupabase = Boolean(supabaseClient);
 
@@ -151,6 +182,7 @@ async function loadSlides() {
     items = readLocal(LOCAL_KEYS.slides) || [];
   }
   cachedSlides = items;
+  updateCountBadge("#count-slides", items.length);
 
   if (!items.length) {
     slidesList.innerHTML = `<p class="admin-empty">No slides saved yet. Click "Reset Defaults" to load the 8 Alampur photos, or add a slide above.</p>`;
@@ -206,6 +238,7 @@ async function loadSuvichar() {
     items = readLocal(LOCAL_KEYS.suvichar) || [];
   }
   cachedSuvichar = items;
+  updateCountBadge("#count-suvichar", items.length);
 
   if (!items.length) {
     suvicharList.innerHTML = `<p class="admin-empty">No Suvichar items saved yet. Click "Reset Defaults" to load the 6 Marathi slogans.</p>`;
@@ -244,6 +277,7 @@ async function loadNotices() {
   } else {
     items = readLocal(LOCAL_KEYS.notices) || [];
   }
+  updateCountBadge("#count-notices", items.length);
 
   if (!items.length) {
     noticesList.innerHTML = `<p class="admin-empty">No custom notices published yet.</p>`;
@@ -291,6 +325,7 @@ async function loadWorks() {
     items = readLocal(LOCAL_KEYS.works) || [];
   }
   cachedWorks = items;
+  updateCountBadge("#count-works", items.length);
 
   if (!items.length) {
     worksList.innerHTML = `<p class="admin-empty">No works saved yet. Click "Reset Defaults" to load the default XV Finance Commission works.</p>`;
@@ -329,6 +364,14 @@ async function loadInquiries() {
     if (!error && data) items = data;
   } else {
     items = readLocal(LOCAL_KEYS.inquiries) || [];
+  }
+
+  const pendingCount = items.filter((item) => (item.status || "Pending") !== "Resolved").length;
+  updateCountBadge("#count-inquiries", pendingCount);
+  const mobileBadge = document.querySelector("#mobile-pending-badge");
+  if (mobileBadge) {
+    mobileBadge.textContent = String(pendingCount);
+    mobileBadge.hidden = pendingCount === 0;
   }
 
   if (!items.length) {
@@ -374,6 +417,8 @@ function showDashboard() {
   ensureLocalDefaults();
   if (loginSection) loginSection.hidden = true;
   if (dashboardSection) dashboardSection.hidden = false;
+  if (mobileNav) mobileNav.hidden = false;
+  if (refreshBtn) refreshBtn.hidden = false;
   refreshAll();
 }
 
@@ -400,6 +445,8 @@ async function initAdmin() {
   } else {
     loginSection.hidden = false;
     dashboardSection.hidden = true;
+    if (mobileNav) mobileNav.hidden = true;
+    if (refreshBtn) refreshBtn.hidden = true;
   }
 }
 
@@ -429,6 +476,8 @@ if (logoutBtn) {
     logoutBtn.hidden = true;
     loginSection.hidden = false;
     dashboardSection.hidden = true;
+    if (mobileNav) mobileNav.hidden = true;
+    if (refreshBtn) refreshBtn.hidden = true;
   });
 }
 
@@ -485,6 +534,7 @@ if (slideForm) {
 
     resetSlideForm();
     loadSlides();
+    showAdminToast(editId ? "Slide updated" : "Slide saved");
   });
 }
 
@@ -529,6 +579,7 @@ if (suvicharForm) {
 
     resetSuvicharForm();
     loadSuvichar();
+    showAdminToast(editId ? "Suvichar updated" : "Suvichar saved");
   });
 }
 
@@ -553,6 +604,7 @@ if (noticeForm) {
     noticeForm.reset();
     document.querySelector("#notice-date").value = new Date().toISOString().split("T")[0];
     loadNotices();
+    showAdminToast("Notice published");
   });
 }
 
@@ -599,6 +651,7 @@ if (workForm) {
     }
     resetWorkForm();
     loadWorks();
+    showAdminToast(editId ? "Work updated" : "Work saved");
   });
 }
 
@@ -610,6 +663,7 @@ if (resetWorksBtn) {
     else writeLocal(LOCAL_KEYS.works, DEFAULT_WORKS);
     resetWorkForm();
     loadWorks();
+    showAdminToast(editId ? "Work updated" : "Work saved");
   });
 }
 
@@ -620,6 +674,7 @@ if (resetSlidesBtn) {
     else writeLocal(LOCAL_KEYS.slides, DEFAULT_SLIDES);
     resetSlideForm();
     loadSlides();
+    showAdminToast(editId ? "Slide updated" : "Slide saved");
   });
 }
 
@@ -630,6 +685,7 @@ if (resetSuvicharBtn) {
     else writeLocal(LOCAL_KEYS.suvichar, DEFAULT_SUVICHAR);
     resetSuvicharForm();
     loadSuvichar();
+    showAdminToast(editId ? "Suvichar updated" : "Suvichar saved");
   });
 }
 
@@ -701,6 +757,7 @@ document.addEventListener("click", async (event) => {
       writeLocal(localMap[type], filtered);
     }
     refreshAll();
+    showAdminToast("Deleted");
     return;
   }
 
@@ -716,7 +773,92 @@ document.addEventListener("click", async (event) => {
       writeLocal(LOCAL_KEYS.inquiries, updated);
     }
     loadInquiries();
+    showAdminToast("Inquiry marked resolved");
   }
 });
 
+// Mobile PWA & App Shell Controls
+function isStandaloneApp() {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true
+  );
+}
+
+function initAdminPwa() {
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    navigator.serviceWorker.register("sw-admin.js").catch(() => {});
+  }
+
+  const dismissed = localStorage.getItem("alampur_pwa_dismissed") === "1";
+  if (pwaInstallBanner && !isStandaloneApp() && !dismissed) {
+    pwaInstallBanner.hidden = false;
+    if (pwaInstallHint && !deferredInstallPrompt) {
+      pwaInstallHint.textContent =
+        "On Android Chrome, tap the menu (⋮) and choose \"Add to Home screen\" or \"Install app\" for full-screen mobile control.";
+    }
+  }
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    if (pwaInstallBtn) pwaInstallBtn.hidden = false;
+    if (pwaBannerInstallBtn) pwaBannerInstallBtn.hidden = false;
+    if (pwaInstallBanner && !isStandaloneApp() && localStorage.getItem("alampur_pwa_dismissed") !== "1") {
+      pwaInstallBanner.hidden = false;
+      if (pwaInstallHint) {
+        pwaInstallHint.textContent = "Tap Install Now to add Alampur GP Admin right onto your Android home screen.";
+      }
+    }
+  });
+
+  async function triggerInstall() {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    if (pwaInstallBtn) pwaInstallBtn.hidden = true;
+    if (pwaBannerInstallBtn) pwaBannerInstallBtn.hidden = true;
+    if (choice && choice.outcome === "accepted") {
+      if (pwaInstallBanner) pwaInstallBanner.hidden = true;
+      showAdminToast("Installing Alampur GP Admin...");
+    }
+  }
+
+  if (pwaInstallBtn) pwaInstallBtn.addEventListener("click", triggerInstall);
+  if (pwaBannerInstallBtn) pwaBannerInstallBtn.addEventListener("click", triggerInstall);
+
+  if (pwaBannerDismissBtn) {
+    pwaBannerDismissBtn.addEventListener("click", () => {
+      localStorage.setItem("alampur_pwa_dismissed", "1");
+      if (pwaInstallBanner) pwaInstallBanner.hidden = true;
+    });
+  }
+
+  window.addEventListener("appinstalled", () => {
+    if (pwaInstallBanner) pwaInstallBanner.hidden = true;
+    if (pwaInstallBtn) pwaInstallBtn.hidden = true;
+    showAdminToast("Admin app installed!");
+  });
+}
+
+if (refreshBtn) {
+  refreshBtn.addEventListener("click", async () => {
+    refreshBtn.classList.add("is-spinning");
+    await refreshAll();
+    refreshBtn.classList.remove("is-spinning");
+    showAdminToast("Synced latest data");
+  });
+}
+
+if (mobileNav) {
+  mobileNav.addEventListener("click", (event) => {
+    const tab = event.target.closest(".admin-mobile-tab");
+    if (!tab) return;
+    mobileNav.querySelectorAll(".admin-mobile-tab").forEach((el) => el.classList.remove("is-active"));
+    tab.classList.add("is-active");
+  });
+}
+
+initAdminPwa();
 initAdmin();
